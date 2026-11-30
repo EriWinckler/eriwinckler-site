@@ -1,22 +1,14 @@
-import ParticlesBg from "particles-bg";
-import { use, useState } from "react";
+import { NebulaParticles } from "nebula-particles/react";
+import { use } from "react";
 import { LINKS } from "../content/index";
 import { ContentContext } from "../content/context";
 import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion";
 import { ChevronDownIcon, DownloadIcon, GitHubIcon, LinkedInIcon } from "./icons";
 import styles from "./header.module.scss";
 
-// The "thick" effect emits 150 particles per burst at any size, which buries the text on small
-// screens. Scale the count to the viewport area (150 at 1280x900 and above, never below 30).
-function particleCount() {
-  const area = window.innerWidth * window.innerHeight;
-  return Math.max(30, Math.round(150 * Math.min(1, area / (1280 * 900))));
-}
-
 const Header = ({ variant }) => {
   const { content, ui } = use(ContentContext);
   const reducedMotion = usePrefersReducedMotion();
-  const [particles] = useState(particleCount);
 
   return (
     <header id="home" className={styles.hero}>
@@ -43,7 +35,9 @@ const Header = ({ variant }) => {
       <a className={styles.scrolldown} href="#about" aria-label={ui.header.scrollDown}>
         <ChevronDownIcon size={28} />
       </a>
-      {!reducedMotion && <ParticlesBg type="thick" num={particles} bg={true} />}
+      {/* The package scales the particle count to the canvas area (150 at 1280x900 and above,
+          never below 30), so phones are not buried. */}
+      {!reducedMotion && <NebulaParticles />}
     </header>
   );
 };

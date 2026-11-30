@@ -5,7 +5,7 @@ import App from "./App";
 import { LINKS, getContent } from "./content/index";
 
 // jsdom has no canvas, which the particles need.
-vi.mock("particles-bg", () => ({ default: () => <div data-testid="particles" /> }));
+vi.mock("nebula-particles/react", () => ({ NebulaParticles: () => <div data-testid="particles" /> }));
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 

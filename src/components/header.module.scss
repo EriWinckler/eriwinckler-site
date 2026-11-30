@@ -14,11 +14,17 @@
   text-align: center;
 }
 
-// A soft navy scrim keeps the text readable over the particles.
-// particles-bg repaints its canvas every frame with a 2% black fill (no color prop is passed, so
-// the canvas has no background of its own). Screen blending makes that black transparent, so the
-// hero's own navy shows through exactly and only the particles add light.
+// The particles (nebula-particles) repaint their canvas every frame with a 2% black fill and the
+// canvas has no background of its own. Screen blending makes that black transparent, so the hero's
+// own navy shows through exactly and only the particles add light. Never paint the canvas navy:
+// 8-bit rounding of the 2% fill drifts a dark color to near black.
 .hero :global(canvas) {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  z-index: -1;
+  inline-size: 100%;
+  block-size: 100%;
   mix-blend-mode: screen;
 }
 
