@@ -6,16 +6,18 @@ import Footer from "./components/footer";
 import Header from "./components/header";
 import Navigation from "./components/navigation";
 import Skills from "./components/skills";
-import { selectVariant } from "./content";
+import { ContentContext, contentValue } from "./content/context";
+import { selectVariant } from "./content/index";
 import { useSearch } from "./hooks/useSearch";
 
-const App = () => {
-  const variant = selectVariant(useSearch());
+const App = ({ lang = "en" }) => {
+  const value = contentValue(lang);
+  const variant = selectVariant(useSearch(), value.lang);
 
   return (
-    <>
+    <ContentContext value={value}>
       <a className="skip-link" href="#main">
-        Skip to content
+        {value.ui.skipLink}
       </a>
       <Navigation />
       <Header variant={variant} />
@@ -27,7 +29,7 @@ const App = () => {
         <Contact />
       </main>
       <Footer />
-    </>
+    </ContentContext>
   );
 };
 

@@ -1,6 +1,7 @@
 import ParticlesBg from "particles-bg";
-import { useState } from "react";
-import { CONTENT, LINKS } from "../content";
+import { use, useState } from "react";
+import { LINKS } from "../content/index";
+import { ContentContext } from "../content/context";
 import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion";
 import { ChevronDownIcon, DownloadIcon, GitHubIcon, LinkedInIcon } from "./icons";
 import styles from "./header.module.scss";
@@ -13,20 +14,21 @@ function particleCount() {
 }
 
 const Header = ({ variant }) => {
+  const { content, ui } = use(ContentContext);
   const reducedMotion = usePrefersReducedMotion();
   const [particles] = useState(particleCount);
 
   return (
     <header id="home" className={styles.hero}>
       <div className={styles.banner}>
-        <h1 className={styles.name}>{CONTENT.name}</h1>
+        <h1 className={styles.name}>{content.name}</h1>
         <hr className={styles.rule} />
         <p className={styles.headline}>{variant.headline}</p>
-        <p className={styles.location}>{CONTENT.location}</p>
+        <p className={styles.location}>{content.location}</p>
         <div className="button-row">
           <a className="btn btn--primary" href={variant.resumeUrl} target="_blank" rel="noopener noreferrer">
             <DownloadIcon />
-            Resume
+            {ui.header.resume}
           </a>
           <a className="btn btn--light" href={LINKS.linkedin} target="_blank" rel="noopener noreferrer">
             <LinkedInIcon />
@@ -38,7 +40,7 @@ const Header = ({ variant }) => {
           </a>
         </div>
       </div>
-      <a className={styles.scrolldown} href="#about" aria-label="Scroll to About">
+      <a className={styles.scrolldown} href="#about" aria-label={ui.header.scrollDown}>
         <ChevronDownIcon size={28} />
       </a>
       {!reducedMotion && <ParticlesBg type="thick" num={particles} bg={true} />}

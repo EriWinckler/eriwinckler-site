@@ -2,9 +2,9 @@ import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, describe, expect, test, vi } from "vitest";
 import App from "./App";
-import { CONTENT, LINKS, RESUME_URLS, VARIANTS } from "./content";
+import { LINKS, getContent } from "./content/index";
 
-// jsdom has no canvas, which particles-bg needs.
+// jsdom has no canvas, which the particles need.
 vi.mock("particles-bg", () => ({ default: () => <div data-testid="particles" /> }));
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
@@ -12,12 +12,12 @@ globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 let root;
 let container;
 
-function render(path = "/") {
+function render(path = "/", lang = "en") {
   window.history.replaceState({}, "", path);
   container = document.createElement("div");
   document.body.appendChild(container);
   root = createRoot(container);
-  act(() => root.render(<App />));
+  act(() => root.render(<App lang={lang} />));
   return container;
 }
 
@@ -30,9 +30,13 @@ afterEach(() => {
 const texts = (el, selector) =>
   Array.from(el.querySelectorAll(selector), (node) => node.textContent.trim());
 
-describe("default page", () => {
+describe.each(["en", "pt"])("%s page", (lang) => {
+  const { content: CONTENT, ui, variants: VARIANTS, resumeUrls } = getContent(lang);
+  const show = (path = "/") => render(path, lang);
+  const defaultResume = lang === "en" ? resumeUrls.default : (resumeUrls.default ?? getContent("en").resumeUrls.default);
+
   test("shows the resume copy in recruiter order", () => {
-    const page = render();
+    const page = show();
     const text = page.textContent;
 
     [
@@ -57,49 +61,71 @@ describe("default page", () => {
       "education",
       "contact",
     ]);
-    expect(texts(page, "nav li a")).toEqual(["About", "Experience", "Skills", "Education", "Contact"]);
+    expect(texts(page, "nav li a")).toEqual(Object.values(ui.nav.links));
     expect(page.querySelectorAll("h1")).toHaveLength(1);
   });
 
   test("shows the fixed labels, headings and accessible names", () => {
-    const page = render();
+    const page = show();
     const text = page.textContent;
     [
-      "About Me",
-      "Contact Details",
-      "Experience",
-      "Skills",
-      "Also worked with",
-      "Education & Certifications",
-      "Education",
-      "Certifications",
-      "Contact",
-      "Resume",
-      "Download Resume",
-      "Email me",
+      ui.about.heading,
+      ui.about.contactHeading,
+      ui.experience.heading,
+      ui.skills.heading,
+      ui.skills.groupsHeading,
+      ui.education.heading,
+      ui.education.education,
+      ui.education.certifications,
+      ui.contact.heading,
+      ui.header.resume,
+      ui.about.downloadResume,
+      ui.contact.email,
       "LinkedIn",
       "GitHub",
       "Anthropic Academy",
-      "Completed in Apr 2026",
-      "Completed in Mar 2026",
-      "Ovitas Inc.",
-      "Burlington, MA, USA (fully remote)",
-      `\u00a9 ${__BUILD_YEAR__} Eridan Winckler`,
+      ...CONTENT.certifications.map((cert) => cert.date),
+      CONTENT.experience.employer,
+      CONTENT.experience.employerLocation,
+      `© ${__BUILD_YEAR__} Eridan Winckler`,
     ].forEach((expected) => expect(text).toContain(expected));
-    expect(page.querySelector('a[href="#home"] img').alt).toBe("Eridan Winckler, home");
-    expect(page.querySelector("#about img").alt).toBe("Eridan Winckler");
-    ["Scroll to About", "Back to top", "Menu", "LinkedIn", "GitHub"].forEach((label) =>
+    expect(page.querySelector('a[href="#home"] img').alt).toBe(ui.nav.logoAlt);
+    expect(page.querySelector("#about img").alt).toBe(ui.about.photoAlt);
+    [ui.header.scrollDown, ui.footer.backToTop, ui.nav.menu, "LinkedIn", "GitHub"].forEach((label) =>
       expect(page.querySelector(`[aria-label="${label}"]`)).not.toBeNull()
     );
+    expect(page.querySelector("nav").getAttribute("aria-label")).toBe(ui.nav.label);
   });
 
-  // Every visible string, so a change to any copy in src/content.js has to be reviewed here.
+  test("links to the other language with a plain link that keeps ?cv", () => {
+    const expected =
+      lang === "en"
+        ? { href: "/pt/", hrefLang: "pt-BR", text: "Português" }
+        : { href: "/", hrefLang: "en", text: "English" };
+    const link = Array.from(show().querySelectorAll("nav a")).find(
+      (a) => a.getAttribute("hreflang") === expected.hrefLang
+    );
+    expect(link.getAttribute("href")).toBe(expected.href);
+    expect(link.getAttribute("lang")).toBe(expected.hrefLang);
+    expect(link.textContent).toBe(expected.text);
+    // Outside the collapsible menu, so it shows at every width.
+    expect(link.closest("#nav-menu")).toBeNull();
+    act(() => root.unmount());
+    container.remove();
+
+    const withCv = Array.from(show("/?cv=backend").querySelectorAll("nav a")).find(
+      (a) => a.getAttribute("hreflang") === expected.hrefLang
+    );
+    expect(withCv.getAttribute("href")).toBe(`${expected.href}?cv=backend`);
+  });
+
+  // Every visible string, so a change to any copy in src/content/ has to be reviewed here.
   test("page text matches the reviewed copy", () => {
-    expect(render().textContent).toMatchSnapshot();
+    expect(show().textContent).toMatchSnapshot();
   });
 
   test("never shows removed, invented or private text", () => {
-    const text = render().textContent;
+    const text = show().textContent;
     [
       "United States",
       "CareerDevs",
@@ -113,6 +139,9 @@ describe("default page", () => {
       "C2C",
       "1099",
       "Would you like to work with me",
+      "2019",
+      "Sênior",
+      "SRE",
       "—", // em dash
       "–", // en dash
     ].forEach((removed) => expect(text).not.toContain(removed));
@@ -122,7 +151,7 @@ describe("default page", () => {
   });
 
   test("shows the skill bars Eridan rated, in order, as meters", () => {
-    const meters = Array.from(render().querySelectorAll("#skills [role=meter]"));
+    const meters = Array.from(show().querySelectorAll("#skills [role=meter]"));
     expect(
       meters.map((meter) => [
         document.getElementById(meter.getAttribute("aria-labelledby")).textContent,
@@ -141,9 +170,9 @@ describe("default page", () => {
   });
 
   test("links to the resume, profiles and verifiable certificates", () => {
-    const page = render();
+    const page = show();
     const hrefs = Array.from(page.querySelectorAll("a[href]"), (a) => a.getAttribute("href"));
-    expect(hrefs.filter((h) => h === RESUME_URLS.default)).toHaveLength(2);
+    expect(hrefs.filter((h) => h === defaultResume)).toHaveLength(2);
     expect(hrefs).toContain(LINKS.linkedin);
     expect(hrefs).toContain(LINKS.github);
     expect(hrefs).toContain(`mailto:${LINKS.email}`);
@@ -153,7 +182,7 @@ describe("default page", () => {
   });
 
   test("every icon-only link has an accessible name", () => {
-    const page = render();
+    const page = show();
     Array.from(page.querySelectorAll("a"))
       .filter((a) => a.textContent.trim() === "")
       .forEach((a) =>
@@ -161,38 +190,44 @@ describe("default page", () => {
       );
   });
 
+  test("element ids are unique and ASCII", () => {
+    const ids = Array.from(show().querySelectorAll("[id]"), (el) => el.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    ids.forEach((id) => expect(id).toMatch(/^[a-z0-9-]+$/));
+  });
+
   test("shows the particles hero when motion is allowed", () => {
-    expect(render().querySelector("[data-testid=particles]")).not.toBeNull();
+    expect(show().querySelector("[data-testid=particles]")).not.toBeNull();
   });
-});
 
-test("?cv=platform switches the headline and summary", () => {
-  const text = render("/?cv=platform").textContent;
-  expect(text).toContain(VARIANTS.platform.headline);
-  expect(text).toContain(VARIANTS.platform.intro);
-  VARIANTS.platform.highlights.forEach((point) => expect(text).toContain(point));
-  expect(text).not.toContain(VARIANTS.default.headline);
-});
-
-test("?cv=platform page text matches the reviewed copy", () => {
-  expect(render("/?cv=platform").textContent).toMatchSnapshot();
-});
-
-test("?cv=backend page text matches the reviewed copy", () => {
-  expect(render("/?cv=backend").textContent).toMatchSnapshot();
-});
-
-test("reduced motion removes the particles", () => {
-  const original = window.matchMedia;
-  window.matchMedia = (query) => ({
-    matches: query.includes("reduce"),
-    media: query,
-    addEventListener() {},
-    removeEventListener() {},
+  test("?cv=platform switches the headline and summary", () => {
+    const text = show("/?cv=platform").textContent;
+    expect(text).toContain(VARIANTS.platform.headline);
+    expect(text).toContain(VARIANTS.platform.intro);
+    VARIANTS.platform.highlights.forEach((point) => expect(text).toContain(point));
+    expect(text).not.toContain(VARIANTS.default.headline);
   });
-  try {
-    expect(render().querySelector("[data-testid=particles]")).toBeNull();
-  } finally {
-    window.matchMedia = original;
-  }
+
+  test("?cv=platform page text matches the reviewed copy", () => {
+    expect(show("/?cv=platform").textContent).toMatchSnapshot();
+  });
+
+  test("?cv=backend page text matches the reviewed copy", () => {
+    expect(show("/?cv=backend").textContent).toMatchSnapshot();
+  });
+
+  test("reduced motion removes the particles", () => {
+    const original = window.matchMedia;
+    window.matchMedia = (query) => ({
+      matches: query.includes("reduce"),
+      media: query,
+      addEventListener() {},
+      removeEventListener() {},
+    });
+    try {
+      expect(show().querySelector("[data-testid=particles]")).toBeNull();
+    } finally {
+      window.matchMedia = original;
+    }
+  });
 });

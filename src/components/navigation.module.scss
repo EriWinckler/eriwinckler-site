@@ -1,5 +1,19 @@
 @use "../styles/breakpoints" as *;
 
+@mixin nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  padding-inline: 0.75rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  text-decoration: none;
+
+  &:hover {
+    color: var(--navy);
+  }
+}
+
 .nav {
   position: fixed;
   inset-block-start: 0;
@@ -27,22 +41,16 @@
   display: flex;
   gap: 0.25rem;
   margin-inline: auto;
-  padding-inline-end: 3rem; // balances the brand so the links sit centered
   list-style: none;
 
   a {
-    display: inline-flex;
-    align-items: center;
-    min-block-size: 2.75rem;
-    padding-inline: 0.75rem;
-    color: var(--muted);
-    font-size: 0.9375rem;
-    text-decoration: none;
-
-    &:hover {
-      color: var(--navy);
-    }
+    @include nav-link;
   }
+}
+
+// The link to the other language; it also balances the brand so the section links sit centered.
+.language {
+  @include nav-link;
 }
 
 .toggle {
@@ -50,13 +58,20 @@
 }
 
 @include below($nav-collapse) {
+  // Brand on the left; language link and menu button on the right, in that visual order. In the
+  // DOM the button comes first, so the opened menu follows it in the tab order.
+  .language {
+    order: 1;
+    margin-inline-start: auto;
+  }
+
   .toggle {
+    order: 2;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     inline-size: 2.75rem;
     block-size: 2.75rem;
-    margin-inline-start: auto;
     padding: 0;
     border: 1px solid var(--border);
     background: var(--white);

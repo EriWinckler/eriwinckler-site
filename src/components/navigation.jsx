@@ -1,19 +1,20 @@
-import { useEffect, useRef, useState } from "react";
+import { use, useEffect, useRef, useState } from "react";
+import { LANGS } from "../content/index";
+import { ContentContext } from "../content/context";
+import { useSearch } from "../hooks/useSearch";
 import logo from "../images/icon-48x48.png";
 import { CloseIcon, MenuIcon } from "./icons";
 import styles from "./navigation.module.scss";
 
-const LINKS = [
-  { href: "#about", label: "About" },
-  { href: "#experience", label: "Experience" },
-  { href: "#skills", label: "Skills" },
-  { href: "#education", label: "Education" },
-  { href: "#contact", label: "Contact" },
-];
+const SECTIONS = ["about", "experience", "skills", "education", "contact"];
 
 const Navigation = () => {
+  const { lang, ui } = use(ContentContext);
   const [open, setOpen] = useState(false);
   const toggleRef = useRef(null);
+  const other = LANGS[LANGS[lang].other];
+  // The prerendered link has no query; after hydration it keeps ?cv= when switching language.
+  const search = useSearch();
 
   useEffect(() => {
     if (!open) return undefined;
@@ -28,10 +29,10 @@ const Navigation = () => {
   }, [open]);
 
   return (
-    <nav className={styles.nav} aria-label="Main">
+    <nav className={styles.nav} aria-label={ui.nav.label}>
       <div className={styles.inner}>
         <a href="#home" className={styles.brand}>
-          <img src={logo} alt="Eridan Winckler, home" width="40" height="40" />
+          <img src={logo} alt={ui.nav.logoAlt} width="40" height="40" />
         </a>
         <button
           ref={toggleRef}
@@ -39,20 +40,29 @@ const Navigation = () => {
           className={styles.toggle}
           aria-expanded={open}
           aria-controls="nav-menu"
-          aria-label="Menu"
+          aria-label={ui.nav.menu}
           onClick={() => setOpen((value) => !value)}
         >
           {open ? <CloseIcon size={24} /> : <MenuIcon size={24} />}
         </button>
         <ul id="nav-menu" className={styles.menu} data-open={open}>
-          {LINKS.map((link) => (
-            <li key={link.href}>
-              <a href={link.href} onClick={() => setOpen(false)}>
-                {link.label}
+          {SECTIONS.map((id) => (
+            <li key={id}>
+              <a href={`#${id}`} onClick={() => setOpen(false)}>
+                {ui.nav.links[id]}
               </a>
             </li>
           ))}
         </ul>
+        {/* Outside the collapsible list, so it shows at every width. */}
+        <a
+          className={styles.language}
+          href={other.path + search}
+          hrefLang={other.htmlLang}
+          lang={other.htmlLang}
+        >
+          {ui.nav.switchLanguage}
+        </a>
       </div>
     </nav>
   );
