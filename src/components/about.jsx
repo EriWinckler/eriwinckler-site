@@ -6,7 +6,7 @@ import styles from "./about.module.scss";
 const About = ({ variant }) => (
   <section id="about" className="section section--surface">
     <div className={`container ${styles.about}`}>
-      <img className={styles.photo} src={me} alt="Eridan Winckler" width="140" height="140" />
+      <img className={styles.photo} src={me} alt="Eridan Winckler" width="140" height="140" loading="lazy" />
       <h2 className={styles.heading}>About Me</h2>
       <p className={styles.intro}>{variant.intro}</p>
       <ul className={styles.highlights}>

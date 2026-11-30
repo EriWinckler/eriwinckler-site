@@ -4,9 +4,9 @@ import styles from "./skills.module.scss";
 
 const Skills = () => {
   const barsRef = useRef(null);
-  // Bars start empty and fill once they scroll into view. Without IntersectionObserver (old
-  // browsers, tests) they are shown filled straight away.
-  const [inView, setInView] = useState(() => typeof IntersectionObserver === "undefined");
+  // Bars start empty and fill once they scroll into view. The prerendered HTML has them empty too
+  // (so hydration matches); without JavaScript the stylesheet shows them full.
+  const [inView, setInView] = useState(false);
 
   useEffect(() => {
     if (inView) return undefined;

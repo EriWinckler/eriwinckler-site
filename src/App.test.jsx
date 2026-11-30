@@ -84,7 +84,7 @@ describe("default page", () => {
       "Completed in Mar 2026",
       "Ovitas Inc.",
       "Burlington, MA, USA (fully remote)",
-      `\u00a9 ${new Date().getFullYear()} Eridan Winckler`,
+      `\u00a9 ${__BUILD_YEAR__} Eridan Winckler`,
     ].forEach((expected) => expect(text).toContain(expected));
     expect(page.querySelector('a[href="#home"] img').alt).toBe("Eridan Winckler, home");
     expect(page.querySelector("#about img").alt).toBe("Eridan Winckler");

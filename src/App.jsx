@@ -7,9 +7,10 @@ import Header from "./components/header";
 import Navigation from "./components/navigation";
 import Skills from "./components/skills";
 import { selectVariant } from "./content";
+import { useSearch } from "./hooks/useSearch";
 
 const App = () => {
-  const variant = selectVariant(window.location.search);
+  const variant = selectVariant(useSearch());
 
   return (
     <>

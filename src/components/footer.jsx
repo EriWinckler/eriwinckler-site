@@ -19,8 +19,8 @@ const Footer = () => (
         </a>
       </li>
     </ul>
-    <p className={styles.copyright}>
-      &copy; {new Date().getFullYear()} {CONTENT.name}
+    <p>
+      &copy; {__BUILD_YEAR__} {CONTENT.name}
     </p>
   </footer>
 );

@@ -40,6 +40,11 @@
     inline-size: var(--value);
   }
 
+  // Without JavaScript nothing ever sets data-in-view, so show the values outright.
+  @media (scripting: none) {
+    inline-size: var(--value);
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     transition: inline-size 1.2s ease-out;
   }
