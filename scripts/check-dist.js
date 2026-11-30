@@ -169,15 +169,23 @@ for (const [lang, settings] of Object.entries(LANGS)) {
   }
 }
 
-// The Portuguese page shows no English section heading (h2 texts; "Skills" is also in a
-// certificate title, so the whole text cannot be searched).
+// The Portuguese page shows no English label: every heading, link and button text, aria-label and
+// alt must not be one of the English UI strings that differ in Portuguese. Exact matches on single
+// elements, since a whole-text search hits "Skills" inside the certificate title "Agent Skills".
 if (htmlByLang.pt) {
-  const headings = [...htmlByLang.pt.matchAll(/<h2[^>]*>(.*?)<\/h2>/gs)].map((m) => bodyText(`<div id="root">${m[1]}</body>`));
-  const { ui } = getContent("en");
-  for (const heading of [ui.about.heading, ui.experience.heading, ui.skills.heading, ui.education.heading, ui.contact.heading]) {
-    check(!headings.includes(heading), `dist/pt/index.html: English heading "${heading}"`);
-  }
-  check(headings.length >= 5, `dist/pt/index.html: expected at least 5 h2 headings, got ${headings.length}`);
+  const html = htmlByLang.pt;
+  const englishOnly = new Set(
+    strings(getContent("en").ui).filter((label) => !strings(getContent("pt").ui).includes(label))
+  );
+  const labels = [
+    ...[...html.matchAll(/<(h[1-6]|a|button)\b[^>]*>(.*?)<\/\1>/gs)].map((m) =>
+      bodyText(`<div id="root">${m[2]}</body>`)
+    ),
+    ...[...html.matchAll(/ (?:aria-label|alt)="([^"]*)"/g)].map((m) => decode(m[1])),
+  ];
+  const leaks = labels.filter((label) => englishOnly.has(label));
+  check(leaks.length === 0, `dist/pt/index.html: English labels ${JSON.stringify(leaks)}`);
+  check(labels.length >= 30, `dist/pt/index.html: only ${labels.length} labels found, the check is not reading the page`);
 }
 
 // AC9: generated sitemap (and the hand-written one is gone).
