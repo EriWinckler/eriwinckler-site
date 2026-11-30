@@ -26,8 +26,10 @@ const en = {
         education: "Education",
         contact: "Contact",
       },
-      // The link to the other language, written in that language.
+      // The link to the other language: a flag and a short code, plus the language's name (in that
+      // language) for the hover tooltip and screen readers ("PT, Português").
       switchLanguage: "Português",
+      switchCode: "PT",
     },
     header: {
       resume: "Resume",

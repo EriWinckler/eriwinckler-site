@@ -105,7 +105,7 @@ for (const [lang, settings] of Object.entries(LANGS)) {
   const visibleUi = [
     ui.skipLink,
     ...Object.values(ui.nav.links),
-    ui.nav.switchLanguage,
+    ui.nav.switchCode,
     ui.header.resume,
     ui.about.heading,
     ui.about.contactHeading,

@@ -3,6 +3,7 @@
 // - LinkedIn ("linkedin-in"): Font Awesome Free 7.3.1 by @fontawesome, https://fontawesome.com,
 //   icons licensed CC BY 4.0 (https://fontawesome.com/license/free).
 // - Download, Mail, ChevronDown, ChevronUp, Menu, X: Lucide (https://lucide.dev), ISC License.
+// - Brazil and US flags: simplified drawings of the national flags (public designs), made for this site.
 // Every icon is decorative: the link or button that holds it carries the accessible name.
 
 const decorative = { "aria-hidden": "true", focusable: "false" };
@@ -75,4 +76,24 @@ export const CloseIcon = (props) => (
     <path d="M18 6 6 18" />
     <path d="m6 6 12 12" />
   </Stroke>
+);
+
+// Flags for the language link, 20x14 (simplified: no stars or motto at this size). Decorative: the
+// link's aria-label names the language.
+export const BrazilFlag = () => (
+  <svg {...decorative} width="20" height="14" viewBox="0 0 20 14">
+    <rect width="20" height="14" fill="#009c3b" />
+    <path d="M10 1.6 18.4 7 10 12.4 1.6 7Z" fill="#ffdf00" />
+    <circle cx="10" cy="7" r="3.4" fill="#002776" />
+  </svg>
+);
+
+export const UsFlag = () => (
+  <svg {...decorative} width="20" height="14" viewBox="0 0 20 13">
+    <rect width="20" height="13" fill="#fff" />
+    {[0, 2, 4, 6, 8, 10, 12].map((y) => (
+      <rect key={y} y={y} width="20" height="1" fill="#b22234" />
+    ))}
+    <rect width="8" height="7" fill="#3c3b6e" />
+  </svg>
 );

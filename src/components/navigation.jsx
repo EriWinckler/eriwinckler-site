@@ -3,7 +3,7 @@ import { LANGS } from "../content/index";
 import { ContentContext } from "../content/context";
 import { useSearch } from "../hooks/useSearch";
 import logo from "../images/icon-48x48.png";
-import { CloseIcon, MenuIcon } from "./icons";
+import { BrazilFlag, CloseIcon, MenuIcon, UsFlag } from "./icons";
 import styles from "./navigation.module.scss";
 
 const SECTIONS = ["about", "experience", "skills", "education", "contact"];
@@ -60,8 +60,12 @@ const Navigation = () => {
           href={other.path + search}
           hrefLang={other.htmlLang}
           lang={other.htmlLang}
+          // Starts with the visible code, so voice control users can say what they see (WCAG 2.5.3).
+          aria-label={`${ui.nav.switchCode}, ${ui.nav.switchLanguage}`}
+          title={ui.nav.switchLanguage}
         >
-          {ui.nav.switchLanguage}
+          {other.htmlLang === "pt-BR" ? <BrazilFlag /> : <UsFlag />}
+          {ui.nav.switchCode}
         </a>
       </div>
     </nav>

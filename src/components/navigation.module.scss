@@ -51,6 +51,14 @@
 // The link to the other language; it also balances the brand so the section links sit centered.
 .language {
   @include nav-link;
+  gap: 0.375rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+
+  svg {
+    flex: none;
+    box-shadow: 0 0 0 1px rgb(11 31 58 / 0.2); // keeps the white stripes visible on the light bar
+  }
 }
 
 .toggle {

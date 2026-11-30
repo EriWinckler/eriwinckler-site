@@ -33,6 +33,7 @@ const pt = {
         contact: "Contato",
       },
       switchLanguage: "English",
+      switchCode: "EN",
     },
     header: {
       resume: "Currículo",

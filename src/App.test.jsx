@@ -100,14 +100,17 @@ describe.each(["en", "pt"])("%s page", (lang) => {
   test("links to the other language with a plain link that keeps ?cv", () => {
     const expected =
       lang === "en"
-        ? { href: "/pt/", hrefLang: "pt-BR", text: "Português" }
-        : { href: "/", hrefLang: "en", text: "English" };
+        ? { href: "/pt/", hrefLang: "pt-BR", text: "PT", name: "PT, Português" }
+        : { href: "/", hrefLang: "en", text: "EN", name: "EN, English" };
     const link = Array.from(show().querySelectorAll("nav a")).find(
       (a) => a.getAttribute("hreflang") === expected.hrefLang
     );
     expect(link.getAttribute("href")).toBe(expected.href);
     expect(link.getAttribute("lang")).toBe(expected.hrefLang);
     expect(link.textContent).toBe(expected.text);
+    // The accessible name starts with the visible code, then names the language (WCAG 2.5.3).
+    expect(link.getAttribute("aria-label")).toBe(expected.name);
+    expect(link.querySelector("svg[aria-hidden=true]")).not.toBeNull();
     // Outside the collapsible menu, so it shows at every width.
     expect(link.closest("#nav-menu")).toBeNull();
     act(() => root.unmount());
