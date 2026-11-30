@@ -5,11 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.js",
     "preview": "vite preview",
     "test": "vitest run",
     "lint": "eslint .",
-    "verify": "npm run lint && npm test && npm run build && npm run check:dist"
+    "verify": "npm run lint && npm test && npm run build && npm run check:dist",
+    "check:dist": "node scripts/check-dist.js"
   },
   "dependencies": {
     "@fontsource/libre-baskerville": "^5.3.0",

@@ -90,5 +90,5 @@ export function renderHead(lang, { image } = {}) {
     tag("meta", { property: "og:locale:alternate", content: LANGS[other].ogLocale }),
     tag("meta", { name: "twitter:card", content: "summary_large_image" }),
     `<script type="application/ld+json">${json}</script>`,
-  ].join("\n    ");
+  ].join("\n  ");
 }

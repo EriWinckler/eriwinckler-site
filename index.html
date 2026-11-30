@@ -15,40 +15,11 @@
     gtag('config', 'G-1V1ED957D4');
   </script>
 
-  <title>Eridan Winckler - Backend &amp; Platform Engineer</title>
-  <meta name="description"
-    content="Eridan Winckler, backend and platform engineer: Java 17, Spring Boot, Ansible, GitLab CI/CD, Docker, AWS. Brazil, remote, UTC-3." />
-  <link rel="canonical" href="https://eriwinckler.netlify.app/" />
   <meta name="theme-color" content="#0b1f3a" />
 
-  <!-- Link previews (LinkedIn, WhatsApp, Slack and others read these without running JavaScript) -->
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Eridan Winckler" />
-  <meta property="og:title" content="Eridan Winckler - Backend &amp; Platform Engineer" />
-  <meta property="og:description"
-    content="Eridan Winckler, backend and platform engineer: Java 17, Spring Boot, Ansible, GitLab CI/CD, Docker, AWS. Brazil, remote, UTC-3." />
-  <meta property="og:url" content="https://eriwinckler.netlify.app/" />
-  <meta property="og:image" content="https://eriwinckler.netlify.app/og-image.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Eridan Winckler, Backend &amp; Platform Engineer" />
-  <meta property="og:locale" content="en_US" />
-  <meta name="twitter:card" content="summary_large_image" />
-
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Eridan Winckler",
-      "url": "https://eriwinckler.netlify.app/",
-      "jobTitle": "Software Engineer",
-      "address": { "@type": "PostalAddress", "addressCountry": "BR" },
-      "sameAs": [
-        "https://www.linkedin.com/in/eridan-winckler",
-        "https://github.com/EriWinckler"
-      ]
-    }
-  </script>
+  <!-- Title, description, canonical, hreflang, link-preview tags and JSON-LD per language
+       (src/head.js; scripts/prerender.js fills this in at build time) -->
+  <!--app-head-->
 
   <link rel="manifest" href="/manifest.json" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -56,16 +27,7 @@
 </head>
 
 <body>
-  <noscript>
-    <h1>Eridan Winckler</h1>
-    <p>Backend &amp; Platform Engineer: Java/Spring Boot, ERP integrations, Ansible, Docker, GitLab CI/CD, AWS</p>
-    <p>
-      <a href="mailto:efwinckler@gmail.com">efwinckler@gmail.com</a> |
-      <a href="https://www.linkedin.com/in/eridan-winckler">LinkedIn</a> |
-      <a href="https://github.com/EriWinckler">GitHub</a>
-    </p>
-  </noscript>
-  <div id="root"></div>
+  <div id="root"><!--app-html--></div>
   <script type="module" src="/src/main.jsx"></script>
 </body>
 

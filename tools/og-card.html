@@ -1,5 +1,6 @@
 <!doctype html>
-<!-- Source of public/og-image.png (the link-preview card). Regenerate with tools/README.md. -->
+<!-- Source of public/og-image.png and, with ?lang=pt, public/og-image-pt.png (the link-preview
+     cards). Regenerate with tools/README.md. -->
 <html lang="en">
 <head>
   <meta charset="utf-8" />
@@ -54,6 +55,7 @@
       font-family: "Libre Baskerville", serif;
       font-size: 36px;
       color: #e6e9ef;
+      text-wrap: balance; /* the Portuguese tagline takes two even lines */
     }
     .rule { width: 120px; height: 4px; margin: 0 0 28px; background: #d4a017; }
     .site { margin: 0; font-size: 26px; color: #b8c2d0; }
@@ -64,10 +66,17 @@
     <img class="photo" src="/src/images/me.jpg" alt="" />
     <div>
       <h1>Eridan<br />Winckler</h1>
-      <p class="title">Backend &amp; Platform Engineer</p>
+      <p class="title" id="title">Backend &amp; Platform Engineer</p>
       <div class="rule"></div>
       <p class="site">eriwinckler.netlify.app</p>
     </div>
   </div>
+  <script>
+    // ?lang=pt: the Portuguese card (same tagline as og:image:alt in src/content/pt.js).
+    if (new URLSearchParams(location.search).get("lang") === "pt") {
+      document.documentElement.lang = "pt-BR";
+      document.getElementById("title").textContent = "Engenheiro de Backend e Plataforma";
+    }
+  </script>
 </body>
 </html>

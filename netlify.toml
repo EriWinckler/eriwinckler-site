@@ -15,3 +15,19 @@
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     X-Frame-Options = "DENY"
+
+# Generated text files (scripts/prerender.js): say UTF-8 so accents survive.
+[[headers]]
+  for = "/llms.txt"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"
+
+[[headers]]
+  for = "/index.html.md"
+  [headers.values]
+    Content-Type = "text/markdown; charset=utf-8"
+
+[[headers]]
+  for = "/pt/index.html.md"
+  [headers.values]
+    Content-Type = "text/markdown; charset=utf-8"
