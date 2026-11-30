@@ -1,0 +1,224 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`English Markdown copy 1`] = `
+"# Eridan Winckler
+
+Backend & Platform Engineer: Java/Spring Boot, ERP integrations, Ansible, Docker, GitLab CI/CD, AWS
+
+Brazil | Remote, UTC-3, overlaps US Eastern business hours
+
+## About Me
+
+Brazil-based backend and platform engineer with four-plus years of professional Java and Spring Boot development (Jun 2022 to present) on a fully remote US team.
+
+- Builds enterprise content management (ECM, ELO Digital Office) and ERP integration platforms and the automation that provisions, deploys, and releases them (Ansible, Docker, GitLab CI/CD, AWS).
+- Turned a ~50-step server setup into a single Ansible run.
+- Authored the CI/CD recommendation, adopted May 2026, that is moving the company from Jenkins to GitLab.
+- Delivers customer projects end to end, from bare-VM install to production incident response.
+- Documents for handover by default (65 Confluence pages, 22 decision records).
+
+### Contact Details
+
+Eridan Winckler, Brazil, remote (UTC-3), [efwinckler@gmail.com](mailto:efwinckler@gmail.com)
+
+- [Download Resume](https://drive.google.com/file/d/1j88L68SdmxFCfw7gL0LCt7gj7YNQPZqP/view?usp=sharing)
+- [LinkedIn](https://www.linkedin.com/in/eridan-winckler)
+- [GitHub](https://github.com/EriWinckler)
+
+## Experience
+
+**Ovitas Inc.**, Burlington, MA, USA (fully remote)
+
+### Software Engineer
+
+Jun 2024 - Present
+
+- Replaced a ~50-step manual environment setup with a 13-role Ansible provisioning system (configuration management and Linux administration as code) that takes a bare AWS Linux VM to a working ECM and integration platform in a single run and ends with a ~60-check verification playbook; ships as a Docker image so operators need no local Ansible, Java, or Python. Rebuilt the deployment tool it runs into a modular, rerunnable phase orchestrator.
+- Authored the CI/CD recommendation that set the company's migration from Jenkins to GitLab (adopted May 2026); registered the company's first GitLab runner and shipped its first three pipelines: environment configuration sync, sprint-boundary schema sync, and package build/publish with drift detection. Owned release engineering: Python release automation that generates Confluence release notes from Jira sprints, plus the version, documentation, and security-scan gates.
+- Built a Java 17 / Spring Boot master-data sync service replicating SAP-fed SQL Server data to JSON for an AWS Bedrock knowledge base: read-only against the customer schema, verified crash recovery, ~8,000 rows/second measured, 34 Testcontainers integration tests.
+- Sole-authored a one-command local platform stack (~11 Docker containers behind an Apache reverse proxy with TLS, up in ~25 minutes on a laptop), built to end contention for shared VPN-only dev VMs; its customer profiles reproduce a specific customer's environment with no code changes.
+- Maintained and extended third-party REST API integrations with ERP/SaaS platforms: Dynamics 365 Business Central (OAuth2, OData incremental sync), QuickBooks Online, SAP Business One, DocuSign, and WordPress publishing.
+
+### Junior Software Engineer
+
+Jun 2022 - Jun 2024
+
+- Eliminated a codebase-wide class of concurrency errors (ConcurrentModificationException from multi-threaded SDK connections in plugins) by designing a shared Java connection wrapper and refactoring 283 files across every module and plugin of a large multi-module Java platform.
+- Replaced hand-run deployment steps with the platform's first Java deployment tool (ServiceManager, keystore generation and comparison, YAML generation with automatic backups; 83 files), still in use today as a phase of the Ansible provisioning system.
+- Made Docker the standard deployment model for the Java integration services: containerized them and drove adoption, documented as a 14-page program.
+
+## Skills
+
+- Java
+- Spring Boot
+- GitLab CI/CD
+- Linux
+- Docker
+- Ansible
+- AWS
+- SQL
+
+### Also worked with
+
+- **Programming Languages**: Java 21, Java 17, Python, JavaScript, TypeScript, Bash, SQL
+- **Backend**: Spring Boot, Spring WebFlux (WebClient), R2DBC, REST APIs, OAuth2, webhooks, OSGi plugins, Apache Tomcat, Maven, Gradle, microservices
+- **DevOps & CI/CD**: Ansible (configuration management, infrastructure as code), GitLab CI/CD, Jenkins, Docker, Docker Compose, Git, YAML, configuration as code, Windows Server and Windows containers
+- **Cloud & Infrastructure**: AWS (EC2, S3, CloudWatch, Lambda, Bedrock knowledge bases), Linux administration (Amazon Linux 2023, Ubuntu), Apache HTTP Server (reverse proxy), TLS/SSL, Certbot/Let's Encrypt
+- **Databases & Search**: PostgreSQL, Microsoft SQL Server, MySQL, DynamoDB, Elasticsearch
+- **AI Tooling**: Model Context Protocol (MCP) server development, Claude Code custom commands, OpenAI API
+- **Testing, Process & Docs**: Unit tests and integration tests (JUnit, Testcontainers), mutation testing, Agile/Scrum, Jira, Confluence, MkDocs, secrets management (Jasypt, 1Password)
+
+## Education & Certifications
+
+### Education
+
+- **Uninter International**: B.S. in Software Engineering, 2022. Bachelor's degree covering software engineering principles and the full software development life cycle.
+- **Pontifícia Universidade Católica do Paraná (PUCPR)**: Law studies, 2008 - 2013
+
+### Certifications
+
+- [Model Context Protocol](https://verify.skilljar.com/c/dxo6ua4davyk), Anthropic Academy, Completed in Apr 2026
+- [Claude Code in Action](https://verify.skilljar.com/c/jvr3656mcjmz), Anthropic Academy, Completed in Apr 2026
+- [Building with the Claude API](https://verify.skilljar.com/c/tbfctmq6tqe9), Anthropic Academy, Completed in Apr 2026
+- [Agent Skills](https://verify.skilljar.com/c/86mxkd2hz57a), Anthropic Academy, Completed in Mar 2026
+
+## Contact
+
+The best way to reach me is by email or on LinkedIn.
+
+- [Email me](mailto:efwinckler@gmail.com)
+- [LinkedIn](https://www.linkedin.com/in/eridan-winckler)
+"
+`;
+
+exports[`Portuguese Markdown copy 1`] = `
+"# Eridan Winckler
+
+Engenheiro de Backend e Plataforma: Java/Spring Boot, integrações ERP, Ansible, Docker, GitLab CI/CD, AWS
+
+Brasil | Remoto, UTC-3, com sobreposição ao horário comercial da Costa Leste dos EUA
+
+## Sobre mim
+
+Engenheiro de backend e plataforma no Brasil, com mais de quatro anos de desenvolvimento profissional em Java e Spring Boot (desde jun 2022) em um time norte-americano 100% remoto.
+
+- Desenvolve plataformas de gestão de conteúdo corporativo (ECM, ELO Digital Office) e de integração ERP, e a automação que as provisiona, implanta e publica (Ansible, Docker, GitLab CI/CD, AWS).
+- Transformou uma configuração de servidor de ~50 passos em uma única execução Ansible.
+- Elaborou a recomendação de CI/CD, adotada em maio de 2026, que está migrando a empresa do Jenkins para o GitLab.
+- Entrega projetos de cliente de ponta a ponta, da instalação em VM limpa à resposta a incidentes em produção.
+- Documenta por padrão para a passagem de conhecimento (65 páginas no Confluence, 22 registros de decisão).
+
+### Dados de contato
+
+Eridan Winckler, Brasil, remoto (UTC-3), [efwinckler@gmail.com](mailto:efwinckler@gmail.com)
+
+- [Baixar currículo](https://drive.google.com/file/d/1j88L68SdmxFCfw7gL0LCt7gj7YNQPZqP/view?usp=sharing)
+- [LinkedIn](https://www.linkedin.com/in/eridan-winckler)
+- [GitHub](https://github.com/EriWinckler)
+
+## Experiência
+
+**Ovitas Inc.**, Burlington, MA, EUA (100% remoto)
+
+### Engenheiro de Software
+
+jun 2024 - atual
+
+- Substituí uma configuração manual de ambiente de ~50 passos por um sistema de provisionamento Ansible com 13 roles (gestão de configuração e administração Linux como código) que leva uma VM Linux limpa na AWS a uma plataforma ECM e de integração funcional em uma única execução, com um playbook final de ~60 verificações; distribuído como imagem Docker, sem exigir Ansible, Java ou Python locais. Reconstruí a ferramenta de deploy que ele executa como um orquestrador de fases modular e reexecutável.
+- Elaborei a recomendação de CI/CD que definiu a migração da empresa do Jenkins para o GitLab (adotada em maio de 2026); registrei o primeiro GitLab runner da empresa e entreguei seus três primeiros pipelines: sincronização da configuração de ambientes, sincronização de schema por sprint e build/publicação de pacotes com detecção de drift. Assumi a engenharia de releases: automação em Python que gera notas de release no Confluence a partir das sprints do Jira, mais os gates de versão, documentação e varredura de segurança.
+- Desenvolvi um serviço de sincronização de dados mestre em Java 17 / Spring Boot que replica dados do SQL Server (alimentados pelo SAP) em JSON para uma base de conhecimento AWS Bedrock: somente leitura no schema do cliente, recuperação de falhas verificada, ~8.000 linhas/s medidas, 34 testes de integração com Testcontainers.
+- Desenvolvi sozinho uma stack local da plataforma com um único comando (~11 contêineres Docker atrás de um proxy reverso Apache com TLS, no ar em ~25 minutos em um laptop), criada para acabar com a disputa por VMs de desenvolvimento compartilhadas acessíveis só por VPN; seus perfis por cliente reproduzem o ambiente de um cliente específico sem mudanças de código.
+- Mantive e evoluí integrações com APIs REST de terceiros em plataformas ERP/SaaS: Dynamics 365 Business Central (OAuth2, sincronização incremental via OData), QuickBooks Online, SAP Business One, DocuSign e publicação no WordPress.
+
+### Engenheiro de Software Júnior
+
+jun 2022 - jun 2024
+
+- Eliminei uma classe inteira de erros de concorrência (ConcurrentModificationException por conexões SDK multi-thread em plugins) ao projetar um wrapper de conexão Java compartilhado e refatorar 283 arquivos em todos os módulos e plugins de uma grande plataforma Java multimódulo.
+- Substituí etapas manuais de deploy pela primeira ferramenta de deploy em Java da plataforma (ServiceManager, geração e comparação de keystores, geração de YAML com backups automáticos; 83 arquivos), ainda em uso hoje como fase do sistema de provisionamento Ansible.
+- Tornei o Docker o modelo padrão de deploy dos serviços de integração Java: conteinerizei os serviços e conduzi a adoção, documentada em um programa de 14 páginas.
+
+## Habilidades
+
+- Java
+- Spring Boot
+- GitLab CI/CD
+- Linux
+- Docker
+- Ansible
+- AWS
+- SQL
+
+### Também trabalhei com
+
+- **Linguagens de Programação**: Java 21, Java 17, Python, JavaScript, TypeScript, Bash, SQL
+- **Backend**: Spring Boot, Spring WebFlux (WebClient), R2DBC, APIs REST, OAuth2, webhooks, plugins OSGi, Apache Tomcat, Maven, Gradle, microsserviços
+- **DevOps e CI/CD**: Ansible (gestão de configuração, infraestrutura como código), GitLab CI/CD, Jenkins, Docker, Docker Compose, Git, YAML, configuração como código, Windows Server e contêineres Windows
+- **Cloud e Infraestrutura**: AWS (EC2, S3, CloudWatch, Lambda, bases de conhecimento Bedrock), administração Linux (Amazon Linux 2023, Ubuntu), Apache HTTP Server (proxy reverso), TLS/SSL, Certbot/Let's Encrypt
+- **Bancos de Dados e Busca**: PostgreSQL, Microsoft SQL Server, MySQL, DynamoDB, Elasticsearch
+- **Ferramentas de IA**: Desenvolvimento de servidores Model Context Protocol (MCP), comandos personalizados do Claude Code, OpenAI API
+- **Testes, Processos e Documentação**: Testes unitários e de integração (JUnit, Testcontainers), testes de mutação, Agile/Scrum, Jira, Confluence, MkDocs, gestão de segredos (Jasypt, 1Password)
+
+## Formação e Certificações
+
+### Formação
+
+- **Uninter International**: Bacharelado em Engenharia de Software, 2022. Bacharelado que cobre os princípios da engenharia de software e todo o ciclo de vida do desenvolvimento de software.
+- **Pontifícia Universidade Católica do Paraná (PUCPR)**: Estudos em Direito, 2008 - 2013
+
+### Certificações
+
+- [Model Context Protocol](https://verify.skilljar.com/c/dxo6ua4davyk), Anthropic Academy, Concluído em abr 2026
+- [Claude Code in Action](https://verify.skilljar.com/c/jvr3656mcjmz), Anthropic Academy, Concluído em abr 2026
+- [Building with the Claude API](https://verify.skilljar.com/c/tbfctmq6tqe9), Anthropic Academy, Concluído em abr 2026
+- [Agent Skills](https://verify.skilljar.com/c/86mxkd2hz57a), Anthropic Academy, Concluído em mar 2026
+
+## Contato
+
+A melhor forma de falar comigo é por e-mail ou pelo LinkedIn.
+
+- [Envie um e-mail](mailto:efwinckler@gmail.com)
+- [LinkedIn](https://www.linkedin.com/in/eridan-winckler)
+"
+`;
+
+exports[`llms.txt 1`] = `
+"# Eridan Winckler
+
+> Eridan Winckler is a backend and platform engineer in Brazil, working remotely (UTC-3) with Java and Spring Boot, ERP integrations, Ansible, Docker, GitLab CI/CD and AWS.
+
+Backend & Platform Engineer: Java/Spring Boot, ERP integrations, Ansible, Docker, GitLab CI/CD, AWS. Brazil-based backend and platform engineer with four-plus years of professional Java and Spring Boot development (Jun 2022 to present) on a fully remote US team.
+
+## CV page
+
+- [English](https://eriwinckler.netlify.app/index.html.md): Markdown version of https://eriwinckler.netlify.app/
+- [Português (Brasil)](https://eriwinckler.netlify.app/pt/index.html.md): versão Markdown de https://eriwinckler.netlify.app/pt/
+
+## Profiles and resume
+
+- [LinkedIn](https://www.linkedin.com/in/eridan-winckler)
+- [GitHub](https://github.com/EriWinckler)
+- [Resume PDF](https://drive.google.com/file/d/1j88L68SdmxFCfw7gL0LCt7gj7YNQPZqP/view?usp=sharing)
+"
+`;
+
+exports[`sitemap.xml 1`] = `
+"<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://eriwinckler.netlify.app/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eriwinckler.netlify.app/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://eriwinckler.netlify.app/pt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eriwinckler.netlify.app/"/>
+  </url>
+  <url>
+    <loc>https://eriwinckler.netlify.app/pt/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eriwinckler.netlify.app/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://eriwinckler.netlify.app/pt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eriwinckler.netlify.app/"/>
+  </url>
+</urlset>
+"
+`;
