@@ -245,6 +245,25 @@ describe.each(["en", "pt"])("%s page", (lang) => {
     }
   });
 
+  test("the animation can be paused and played again, and the choice is remembered", () => {
+    localStorage.clear();
+    let page = show();
+    const button = () => page.querySelector(`button[aria-label="${ui.header.pauseAnimation}"], button[aria-label="${ui.header.playAnimation}"]`);
+    expect(button().getAttribute("aria-label")).toBe(ui.header.pauseAnimation);
+    act(() => button().click());
+    expect(page.querySelector("[data-testid=particles]")).toBeNull();
+    expect(button().getAttribute("aria-label")).toBe(ui.header.playAnimation);
+
+    // A new visit keeps it paused.
+    act(() => root.unmount());
+    container.remove();
+    page = show();
+    expect(page.querySelector("[data-testid=particles]")).toBeNull();
+    act(() => button().click());
+    expect(page.querySelector("[data-testid=particles]")).not.toBeNull();
+    expect(localStorage.getItem("hero-animation")).toBeNull();
+  });
+
   test("reduced motion removes the particles", () => {
     const original = window.matchMedia;
     window.matchMedia = (query) => ({
@@ -254,7 +273,10 @@ describe.each(["en", "pt"])("%s page", (lang) => {
       removeEventListener() {},
     });
     try {
-      expect(show().querySelector("[data-testid=particles]")).toBeNull();
+      const page = show();
+      expect(page.querySelector("[data-testid=particles]")).toBeNull();
+      // The system setting already stops the motion, so there is nothing to pause.
+      expect(page.querySelector(`button[aria-label="${ui.header.pauseAnimation}"]`)).toBeNull();
     } finally {
       window.matchMedia = original;
     }

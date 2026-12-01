@@ -45,3 +45,14 @@
     }
   }
 }
+
+@media print {
+  .footer {
+    padding-block: 1rem 0;
+  }
+
+  .top,
+  .social {
+    display: none;
+  }
+}

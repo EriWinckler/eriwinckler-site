@@ -2,7 +2,7 @@
 // - GitHub: Simple Icons (https://simpleicons.org), CC0 1.0.
 // - LinkedIn ("linkedin-in"): Font Awesome Free 7.3.1 by @fontawesome, https://fontawesome.com,
 //   icons licensed CC BY 4.0 (https://fontawesome.com/license/free).
-// - Download, Mail, ChevronDown, ChevronUp, Menu, X: Lucide (https://lucide.dev), ISC License.
+// - Download, Mail, ChevronDown, ChevronUp, Menu, X, Pause, Play: Lucide (https://lucide.dev), ISC License.
 // - Brazil and US flags: simplified drawings of the national flags (public designs), made for this site.
 // Every icon is decorative: the link or button that holds it carries the accessible name.
 
@@ -60,6 +60,19 @@ export const ChevronDownIcon = (props) => (
 export const ChevronUpIcon = (props) => (
   <Stroke {...props}>
     <path d="m18 15-6-6-6 6" />
+  </Stroke>
+);
+
+export const PauseIcon = (props) => (
+  <Stroke {...props}>
+    <rect x="14" y="3" width="5" height="18" rx="1" />
+    <rect x="5" y="3" width="5" height="18" rx="1" />
+  </Stroke>
+);
+
+export const PlayIcon = (props) => (
+  <Stroke {...props}>
+    <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" />
   </Stroke>
 );
 

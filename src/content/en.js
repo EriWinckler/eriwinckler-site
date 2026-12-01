@@ -34,6 +34,8 @@ const en = {
     header: {
       resume: "Resume",
       scrollDown: "Scroll to About",
+      pauseAnimation: "Pause animation",
+      playAnimation: "Play animation",
     },
     about: {
       heading: "About Me",

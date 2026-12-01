@@ -65,6 +65,12 @@
   display: none;
 }
 
+@media print {
+  .nav {
+    display: none;
+  }
+}
+
 @include below($nav-collapse) {
   // Brand on the left; language link and menu button on the right, in that visual order. In the
   // DOM the button comes first, so the opened menu follows it in the tab order.

@@ -211,3 +211,87 @@ a {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+// Print / Save as PDF: the CV as a document. No fixed nav, no canvas, no colored bands; links show
+// their address so a printed copy still leads somewhere.
+@media print {
+  @page {
+    margin: 1.5cm;
+  }
+
+  // No transitions: switching to print must not capture colors halfway through an animation.
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+
+  // Every size in the stylesheet is in rem, so this scales the whole document down for paper.
+  html {
+    font-size: 10pt;
+    scroll-padding-top: 0;
+  }
+
+  body {
+    line-height: 1.5;
+    color: #000;
+    background: #fff;
+  }
+
+  main img {
+    inline-size: 2.5cm;
+    block-size: 2.5cm;
+  }
+
+  .skip-link {
+    display: none;
+  }
+
+  .section {
+    padding-block: 1rem;
+  }
+
+  .section--surface {
+    background: none;
+  }
+
+  .section-title {
+    margin-block-end: 0.75rem;
+  }
+
+  h2,
+  h3,
+  h4 {
+    break-after: avoid;
+  }
+
+  li,
+  p {
+    break-inside: avoid;
+  }
+
+  .button-row {
+    gap: 0.25rem 1.5rem;
+  }
+
+  // Every button variant (gold, light, dark, contact) prints as plain black text.
+  .button-row .btn {
+    min-block-size: auto;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #000;
+
+    svg {
+      display: none;
+    }
+  }
+
+  // External links only: the email address is already printed as text in About.
+  main a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.85em;
+    font-weight: 400;
+    overflow-wrap: anywhere;
+  }
+}

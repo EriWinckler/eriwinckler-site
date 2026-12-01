@@ -39,6 +39,8 @@ const pt = {
     header: {
       resume: "Currículo",
       scrollDown: "Rolar até Sobre",
+      pauseAnimation: "Pausar animação",
+      playAnimation: "Reproduzir animação",
     },
     about: {
       heading: "Sobre mim",
