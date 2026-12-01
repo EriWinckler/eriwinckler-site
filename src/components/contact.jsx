@@ -7,7 +7,9 @@ import styles from "./contact.module.scss";
 const Contact = () => {
   const { content, ui } = use(ContentContext);
   return (
-    <section id="contact" className={styles.contact}>
+    // The id avoids the word "contact": Safari Reader and Firefox Reader View drop blocks whose id or
+    // class contains it. The nav links here with #get-in-touch.
+    <section id="get-in-touch" className={styles.contact}>
       <div className="container">
         <h2 className={`section-title ${styles.title}`}>
           <span>{ui.contact.heading}</span>

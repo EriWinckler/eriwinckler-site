@@ -1,3 +1,5 @@
+import { createHash } from "node:crypto";
+import { relative } from "node:path";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 import { renderHead } from "./src/head.js";
@@ -10,9 +12,20 @@ const devHead = () => ({
   transformIndexHtml: (html) => html.replace("<!--app-head-->", renderHead("en")),
 });
 
+// Built CSS-module class names carry no words: names like "banner" or "contact" make reader views
+// (Safari Reader, Firefox Reader View) drop that part of the page. Deterministic, so the client and
+// server bundles agree. Dev and tests keep Vite's readable names.
+const opaqueClassName = (name, filename) =>
+  "c" +
+  createHash("sha256")
+    .update(`${relative(import.meta.dirname, filename.split("?")[0])}:${name}`)
+    .digest("hex")
+    .slice(0, 7);
+
 // https://vite.dev/config/
-export default defineConfig(({ mode, isSsrBuild }) => ({
+export default defineConfig(({ command, mode, isSsrBuild }) => ({
   plugins: [react(), devHead()],
+  css: command === "build" ? { modules: { generateScopedName: opaqueClassName } } : {},
   define: {
     // One footer year for the server and client bundles (no hydration mismatch). Fixed in tests so
     // the page-text snapshots do not break on New Year's Day.

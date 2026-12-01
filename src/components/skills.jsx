@@ -20,14 +20,15 @@ const Skills = () => {
         </ul>
 
         <h3 className={`${styles.subheading} ${styles.groupsTitle}`}>{ui.skills.groupsHeading}</h3>
-        <dl className={styles.groups}>
+        {/* A list, not a <dl>: Chrome's Reading mode only keeps headings, paragraphs and list
+            items, so description-list text would vanish from it. */}
+        <ul className={styles.groups}>
           {content.skillGroups.map(({ label, items }) => (
-            <div key={label} className={styles.group}>
-              <dt>{label}</dt>
-              <dd>{items}</dd>
-            </div>
+            <li key={label} className={styles.group}>
+              <strong>{label}</strong> <span>{items}</span>
+            </li>
           ))}
-        </dl>
+        </ul>
       </div>
     </section>
   );

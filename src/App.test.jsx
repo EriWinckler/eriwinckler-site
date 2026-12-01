@@ -54,12 +54,15 @@ describe.each(["en", "pt"])("%s page", (lang) => {
       ...CONTENT.education.flatMap((entry) => [entry.school, entry.course, entry.years]),
     ].forEach((expected) => expect(text).toContain(expected));
 
-    expect(Array.from(page.querySelectorAll("main > section"), (s) => s.id)).toEqual([
+    // One article holds the whole CV (hero first) so reader views show all of it.
+    expect(page.querySelectorAll("article")).toHaveLength(1);
+    expect(page.querySelector("main > article > header#home")).not.toBeNull();
+    expect(Array.from(page.querySelectorAll("main > article > section"), (s) => s.id)).toEqual([
       "about",
       "experience",
       "skills",
       "education",
-      "contact",
+      "get-in-touch",
     ]);
     expect(texts(page, "nav li a")).toEqual(Object.values(ui.nav.links));
     expect(page.querySelectorAll("h1")).toHaveLength(1);
@@ -156,7 +159,7 @@ describe.each(["en", "pt"])("%s page", (lang) => {
   test("shows the core skills as a plain list, in order, with no ratings", () => {
     const page = show();
     expect(texts(page, "#skills h3")[0]).toBe(ui.skills.coreHeading);
-    expect(texts(page, "#skills ul li")).toEqual([
+    expect(texts(page, "#skills ul:first-of-type li")).toEqual([
       "Java",
       "Spring Boot",
       "GitLab CI/CD",

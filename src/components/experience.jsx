@@ -17,7 +17,7 @@ const Experience = () => {
           <span className={styles.employerLocation}>{employerLocation}</span>
         </p>
         {roles.map((role) => (
-          <article key={role.title} className={styles.role}>
+          <div key={role.title} className={styles.role}>
             <h3 className={styles.title}>{role.title}</h3>
             <p className={styles.dates}>{role.dates}</p>
             <ul className={styles.bullets}>
@@ -25,7 +25,7 @@ const Experience = () => {
                 <li key={bullet}>{bullet}</li>
               ))}
             </ul>
-          </article>
+          </div>
         ))}
       </div>
     </section>

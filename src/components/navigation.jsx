@@ -6,7 +6,14 @@ import logo from "../images/icon-48x48.png";
 import { BrazilFlag, CloseIcon, MenuIcon, UsFlag } from "./icons";
 import styles from "./navigation.module.scss";
 
-const SECTIONS = ["about", "experience", "skills", "education", "contact"];
+// [section id, nav label key]. The contact section's id is "get-in-touch" (see contact.jsx).
+const SECTIONS = [
+  ["about", "about"],
+  ["experience", "experience"],
+  ["skills", "skills"],
+  ["education", "education"],
+  ["get-in-touch", "contact"],
+];
 
 const Navigation = () => {
   const { lang, ui } = use(ContentContext);
@@ -46,10 +53,10 @@ const Navigation = () => {
           {open ? <CloseIcon size={24} /> : <MenuIcon size={24} />}
         </button>
         <ul id="nav-menu" className={styles.menu} data-open={open}>
-          {SECTIONS.map((id) => (
+          {SECTIONS.map(([id, label]) => (
             <li key={id}>
               <a href={`#${id}`} onClick={() => setOpen(false)}>
-                {ui.nav.links[id]}
+                {ui.nav.links[label]}
               </a>
             </li>
           ))}

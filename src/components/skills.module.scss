@@ -40,6 +40,7 @@
 .groups {
   display: grid;
   gap: 1.25rem;
+  list-style: none;
 }
 
 .group {
@@ -47,11 +48,7 @@
   grid-template-columns: 13rem 1fr;
   gap: 1.5rem;
 
-  dt {
-    font-weight: 700;
-  }
-
-  dd {
+  span {
     color: var(--muted);
     line-height: 1.7;
   }

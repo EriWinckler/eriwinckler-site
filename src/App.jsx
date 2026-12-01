@@ -20,13 +20,17 @@ const App = ({ lang = "en" }) => {
         {value.ui.skipLink}
       </a>
       <Navigation />
-      <Header variant={variant} />
+      {/* One article holding the whole CV, hero included: reader views (Safari Reader, Firefox
+          Reader View) show a single article, so this is what makes them show the full page. */}
       <main id="main">
-        <About variant={variant} />
-        <Experience />
-        <Skills />
-        <Education />
-        <Contact />
+        <article>
+          <Header variant={variant} />
+          <About variant={variant} />
+          <Experience />
+          <Skills />
+          <Education />
+          <Contact />
+        </article>
       </main>
       <Footer />
     </ContentContext>

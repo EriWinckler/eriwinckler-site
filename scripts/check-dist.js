@@ -134,7 +134,7 @@ for (const [lang, settings] of Object.entries(LANGS)) {
     (s) => !text.includes(normalize(s))
   );
   check(missing.length === 0, `${where}: text missing without JavaScript: ${JSON.stringify(missing.slice(0, 5))}`);
-  for (const id of ["home", "about", "experience", "skills", "education", "contact"]) {
+  for (const id of ["home", "about", "experience", "skills", "education", "get-in-touch"]) {
     check(html.includes(` id="${id}"`), `${where}: section #${id} missing`);
   }
 
@@ -142,6 +142,21 @@ for (const [lang, settings] of Object.entries(LANGS)) {
   for (const font of ["open-sans-latin-400-normal", "open-sans-latin-700-normal", "libre-baskerville-latin-400-normal"]) {
     check(new RegExp(`<link rel="preload" as="font" type="font/woff2" href="/assets/${font}-`).test(html), `${where}: ${font} preload`);
   }
+
+  // Reader views show one article. Safari Reader (Apple's ReaderArticleFinder), Firefox Reader View
+  // (Mozilla Readability) and Chrome's Reading mode (rule-based distiller) were each run against this
+  // page on 2026-11-30; these are the structural rules that made all three keep the whole CV:
+  // - one <article> directly in <main>, holding the hero and every section;
+  // - inside it, no class or id containing a word their heuristics treat as page chrome
+  //   (Safari's NegativeRegEx and Firefox's unlikely/negative lists);
+  // - no <dl>: Chrome keeps only headings, paragraphs, list items, images and tables.
+  check(count(html, "<article") === 1 && /<main id="main"><article>/.test(html), `${where}: the CV must be one <article> directly in <main>`);
+  const article = html.slice(html.indexOf("<article>"), html.indexOf("</article>"));
+  const chromeWords = [...article.matchAll(/ (?:class|id)="([^"]*)"/g)]
+    .map((m) => m[1])
+    .filter((v) => /advertisement|banner|breadcrumb|combx|comment|com-|contact|disqus|footer|gdpr|header|hidden|link|masthead|media|menu|meta|promo|related|scroll|share|shoutbox|sidebar|skyscraper|social|sponsor|subscribe|tags|widget/i.test(v));
+  check(chromeWords.length === 0, `${where}: class/id values that reader views skip: ${JSON.stringify(chromeWords.slice(0, 5))}`);
+  check(!/<dl[\s>]/.test(article), `${where}: no <dl> in the article (Chrome's Reading mode drops its text)`);
 
   // AC13.
   check(
