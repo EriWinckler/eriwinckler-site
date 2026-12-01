@@ -5,14 +5,24 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-1V1ED957D4"></script>
+  <!-- Google tag (gtag.js), loaded only after the page has loaded and the browser is idle, so it never
+       competes with the page. Commands queue in dataLayer until it arrives; the page view is still sent. -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag() { dataLayer.push(arguments); }
     gtag('js', new Date());
 
     gtag('config', 'G-1V1ED957D4');
+
+    addEventListener('load', function () {
+      var later = window.requestIdleCallback || function (run) { setTimeout(run, 1); };
+      later(function () {
+        var tag = document.createElement('script');
+        tag.async = true;
+        tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-1V1ED957D4';
+        document.head.appendChild(tag);
+      }, { timeout: 3000 });
+    });
   </script>
 
   <meta name="theme-color" content="#0b1f3a" />

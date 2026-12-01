@@ -47,13 +47,22 @@ function strings(value) {
 const metaContent = (html, attr, name) =>
   html.match(new RegExp(`<meta ${attr}="${name}" content="([^"]*)"`))?.[1];
 
-const GA = `<script async src="https://www.googletagmanager.com/gtag/js?id=G-1V1ED957D4"></script>
-  <script>
+const GA = `<script>
     window.dataLayer = window.dataLayer || [];
     function gtag() { dataLayer.push(arguments); }
     gtag('js', new Date());
 
     gtag('config', 'G-1V1ED957D4');
+
+    addEventListener('load', function () {
+      var later = window.requestIdleCallback || function (run) { setTimeout(run, 1); };
+      later(function () {
+        var tag = document.createElement('script');
+        tag.async = true;
+        tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-1V1ED957D4';
+        document.head.appendChild(tag);
+      }, { timeout: 3000 });
+    });
   </script>`;
 
 const htmlByLang = {};
@@ -98,6 +107,7 @@ for (const [lang, settings] of Object.entries(LANGS)) {
   }
   check(!html.includes("<!--app-"), `${where}: a placeholder was not filled`);
   check(html.includes(GA), `${where}: Google tag G-1V1ED957D4 missing or changed`);
+  check(!/<script[^>]*src="https:\/\/www\.googletagmanager\.com/.test(html), `${where}: the Google tag must load after the page, not from a <script src> in the HTML`);
   check(!html.includes("<noscript>"), `${where}: <noscript> should be gone (D10)`);
 
   // AC1 / AC5: the whole default-variant page text is in the HTML.

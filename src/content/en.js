@@ -214,10 +214,12 @@ const en = {
   },
 
   // Google Drive "anyone with the link" URLs. A variant whose URL is null falls back to `default`.
+  // default: Eridan-Winckler.pdf; backend: Eridan-Winckler-Resume-Backend.pdf;
+  // platform: Eridan-Winckler-Resume-Platform.pdf (each first page checked against its headline).
   resumeUrls: {
     default: "https://drive.google.com/file/d/1j88L68SdmxFCfw7gL0LCt7gj7YNQPZqP/view?usp=sharing",
-    backend: null,
-    platform: null,
+    backend: "https://drive.google.com/file/d/1ICLV2JQ46BJtcwjN_wlRuDhHZn_C6lup/view?usp=share_link",
+    platform: "https://drive.google.com/file/d/1a4X80ecEB3_nJ1TcXmPK3sFbYqJ00mQw/view?usp=share_link",
   },
 };
 

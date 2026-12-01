@@ -64,7 +64,6 @@ describe("selectVariant", () => {
 
     test("fall back to the English PDF of the same variant, then to the English default", () => {
       const none = { default: null, backend: null, platform: null };
-      // English platform PDF is null today, so this also falls through to the English default.
       expect(selectVariant("?cv=platform", "pt", none).resumeUrl).toBe(
         RESUME_URLS.platform ?? DEFAULT_URL
       );
@@ -78,6 +77,20 @@ describe("selectVariant", () => {
       const onlyBackend = { default: PT_BACKEND, backend: PT_BACKEND, platform: null };
       expect(selectVariant("?cv=platform", "pt", onlyBackend).resumeUrl).not.toBe(PT_BACKEND);
     });
+  });
+});
+
+describe("resume links in use", () => {
+  // Each PDF's first page was checked against the variant's headline on 2026-11-30.
+  test.each([
+    ["en", "", "https://drive.google.com/file/d/1j88L68SdmxFCfw7gL0LCt7gj7YNQPZqP/view?usp=sharing"], // Eridan-Winckler.pdf
+    ["en", "?cv=backend", "https://drive.google.com/file/d/1ICLV2JQ46BJtcwjN_wlRuDhHZn_C6lup/view?usp=share_link"], // Resume-Backend
+    ["en", "?cv=platform", "https://drive.google.com/file/d/1a4X80ecEB3_nJ1TcXmPK3sFbYqJ00mQw/view?usp=share_link"], // Resume-Platform
+    ["pt", "", "https://drive.google.com/file/d/1W8j3niRljmbwpr6A0XaRMXGexxY8BNGJ/view?usp=share_link"], // Curriculo-Backend
+    ["pt", "?cv=backend", "https://drive.google.com/file/d/1W8j3niRljmbwpr6A0XaRMXGexxY8BNGJ/view?usp=share_link"], // Curriculo-Backend
+    ["pt", "?cv=platform", "https://drive.google.com/file/d/1Ld2JWAVQvjYuGbpB3wwECLdvxotzVCHF/view?usp=share_link"], // Curriculo-Plataforma
+  ])("%s %j links the right PDF", (lang, search, url) => {
+    expect(selectVariant(search, lang).resumeUrl).toBe(url);
   });
 });
 

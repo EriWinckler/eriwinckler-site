@@ -3,11 +3,12 @@
 // exactly what the English line says. Strings with no Portuguese source are literal translations of
 // the English. Source of every string: tasks/v3-copy-review.md (not in git). Do not paraphrase here.
 
-// Google Drive "anyone with the link" URLs of the two Portuguese resumes. While one is null, the
-// page links the English resume of the same variant instead (see selectVariant).
+// Google Drive "anyone with the link" URLs of the two Portuguese resumes
+// (Eridan-Winckler-Curriculo-Backend.pdf, Eridan-Winckler-Curriculo-Plataforma.pdf). If one is ever
+// null, the page links the English resume of the same variant instead (see selectVariant).
 export const PT_RESUME = {
-  backend: null,
-  plataforma: null,
+  backend: "https://drive.google.com/file/d/1W8j3niRljmbwpr6A0XaRMXGexxY8BNGJ/view?usp=share_link",
+  plataforma: "https://drive.google.com/file/d/1Ld2JWAVQvjYuGbpB3wwECLdvxotzVCHF/view?usp=share_link",
 };
 
 const pt = {
