@@ -32,7 +32,7 @@ export function structuredData(lang, { image } = {}) {
       "@type": "CollegeOrUniversity",
       name: entry.school,
     })),
-    knowsAbout: content.skillBars.map((skill) => skill.label),
+    knowsAbout: content.coreSkills,
     address: { "@type": "PostalAddress", addressCountry: "BR" },
     sameAs: [LINKS.linkedin, LINKS.github],
     ...(image ? { image } : {}),

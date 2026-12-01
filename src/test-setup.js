@@ -1,5 +1,5 @@
-// jsdom has no window.matchMedia or IntersectionObserver. Guarded so test files that run in the
-// node environment (no window) can share this setup file.
+// jsdom has no window.matchMedia. Guarded so test files that run in the node environment (no
+// window) can share this setup file.
 if (typeof window !== "undefined") {
   // Default to "no reduced motion". Tests can override it.
   window.matchMedia = (query) => ({
@@ -8,19 +8,4 @@ if (typeof window !== "undefined") {
     addEventListener() {},
     removeEventListener() {},
   });
-
-  // Everything is in view straight away, so the skill bars fill on mount.
-  window.IntersectionObserver = class IntersectionObserver {
-    constructor(callback) {
-      this.callback = callback;
-    }
-    observe(target) {
-      this.callback([{ isIntersecting: true, target }], this);
-    }
-    unobserve() {}
-    disconnect() {}
-    takeRecords() {
-      return [];
-    }
-  };
 }

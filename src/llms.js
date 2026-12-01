@@ -81,7 +81,9 @@ ${list(role.bullets)}`
 
 ## ${ui.skills.heading}
 
-${list(content.skillBars.map((skill) => skill.label))}
+### ${ui.skills.coreHeading}
+
+${list(content.coreSkills)}
 
 ### ${ui.skills.groupsHeading}
 

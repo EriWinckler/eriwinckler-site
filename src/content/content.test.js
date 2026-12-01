@@ -137,7 +137,7 @@ describe("English and Portuguese copy", () => {
   });
 
   test("keep the language-independent facts identical", () => {
-    expect(pt.content.skillBars).toEqual(en.content.skillBars);
+    expect(pt.content.coreSkills).toEqual(en.content.coreSkills);
     expect(pt.content.certifications.map((c) => [c.title, c.url, c.issuer])).toEqual(
       en.content.certifications.map((c) => [c.title, c.url, c.issuer])
     );

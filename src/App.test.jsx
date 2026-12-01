@@ -153,23 +153,21 @@ describe.each(["en", "pt"])("%s page", (lang) => {
     expect(text).not.toMatch(/\b\d{3}-\d{4}\b/);
   });
 
-  test("shows the skill bars Eridan rated, in order, as meters", () => {
-    const meters = Array.from(show().querySelectorAll("#skills [role=meter]"));
-    expect(
-      meters.map((meter) => [
-        document.getElementById(meter.getAttribute("aria-labelledby")).textContent,
-        Number(meter.getAttribute("aria-valuenow")),
-      ])
-    ).toEqual([
-      ["Java", 95],
-      ["Spring Boot", 90],
-      ["GitLab CI/CD", 85],
-      ["Linux", 85],
-      ["Docker", 80],
-      ["Ansible", 80],
-      ["AWS", 80],
-      ["SQL", 80],
+  test("shows the core skills as a plain list, in order, with no ratings", () => {
+    const page = show();
+    expect(texts(page, "#skills h3")[0]).toBe(ui.skills.coreHeading);
+    expect(texts(page, "#skills ul li")).toEqual([
+      "Java",
+      "Spring Boot",
+      "GitLab CI/CD",
+      "Linux",
+      "Docker",
+      "Ansible",
+      "AWS",
+      "SQL",
     ]);
+    expect(page.querySelectorAll("#skills [role=meter], #skills [aria-valuenow]")).toHaveLength(0);
+    expect(page.querySelector("#skills").textContent).not.toMatch(/\d+\s*%/);
   });
 
   test("links to the resume, profiles and verifiable certificates", () => {

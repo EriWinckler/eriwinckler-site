@@ -4,56 +4,37 @@
   max-inline-size: 48rem;
 }
 
-.bars {
-  display: grid;
-  gap: 1.5rem;
-  max-inline-size: 37.5rem;
+.subheading {
+  margin-block-end: 1.5rem;
+  font-size: 1.25rem;
+  text-align: center;
+}
+
+// The core skills as tags: same uppercase label style the skill bars had, with the gold accent.
+.core {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  max-inline-size: 40rem;
   margin-inline: auto;
   list-style: none;
-}
 
-.label {
-  display: block;
-  margin-block-end: 0.375rem;
-  font-weight: 700;
-  font-size: 0.9375rem;
-  letter-spacing: 0.125rem;
-  text-transform: uppercase;
-}
-
-.track {
-  display: block;
-  block-size: 2rem;
-  background: var(--track);
-}
-
-// A transition (not a keyframe animation) from 0 to the value, started once when the list
-// scrolls into view, so it runs exactly once and never restarts.
-.fill {
-  display: block;
-  block-size: 100%;
-  inline-size: 0;
-  // Navy bar with a gold tip; a gradient (not a border) so an empty bar shows nothing.
-  background: linear-gradient(to left, var(--gold) 0.375rem, var(--navy) 0.375rem);
-
-  [data-in-view="true"] & {
-    inline-size: var(--value);
-  }
-
-  // Without JavaScript nothing ever sets data-in-view, so show the values outright.
-  @media (scripting: none) {
-    inline-size: var(--value);
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    transition: inline-size 1.2s ease-out;
+  li {
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--border);
+    border-inline-start: 0.25rem solid var(--gold);
+    background: var(--white);
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 0.9375rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
   }
 }
 
 .groupsTitle {
-  margin-block: 3.5rem 1.5rem;
-  font-size: 1.25rem;
-  text-align: center;
+  margin-block-start: 3.5rem;
 }
 
 .groups {

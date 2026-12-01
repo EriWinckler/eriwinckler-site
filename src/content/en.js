@@ -42,7 +42,7 @@ const en = {
       downloadResume: "Download Resume",
     },
     experience: { heading: "Experience" },
-    skills: { heading: "Skills", groupsHeading: "Also worked with" },
+    skills: { heading: "Skills", coreHeading: "Core skills", groupsHeading: "Also worked with" },
     education: {
       heading: "Education & Certifications",
       education: "Education",
@@ -125,17 +125,8 @@ const en = {
         },
       ],
     },
-    // Self-rated by Eridan (2026-11-18), shown as bars in this order.
-    skillBars: [
-      { label: "Java", value: 95 },
-      { label: "Spring Boot", value: 90 },
-      { label: "GitLab CI/CD", value: 85 },
-      { label: "Linux", value: 85 },
-      { label: "Docker", value: 80 },
-      { label: "Ansible", value: 80 },
-      { label: "AWS", value: 80 },
-      { label: "SQL", value: 80 },
-    ],
+    // The eight skills Eridan leads with, in this order (shown as plain tags, no ratings).
+    coreSkills: ["Java", "Spring Boot", "GitLab CI/CD", "Linux", "Docker", "Ansible", "AWS", "SQL"],
     skillGroups: [
       {
         label: "Programming Languages",

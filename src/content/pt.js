@@ -47,7 +47,7 @@ const pt = {
       downloadResume: "Baixar currículo",
     },
     experience: { heading: "Experiência" },
-    skills: { heading: "Habilidades", groupsHeading: "Também trabalhei com" },
+    skills: { heading: "Habilidades", coreHeading: "Principais habilidades", groupsHeading: "Também trabalhei com" },
     education: {
       heading: "Formação e Certificações",
       education: "Formação",
@@ -130,17 +130,8 @@ const pt = {
         },
       ],
     },
-    // Same values and order as in English.
-    skillBars: [
-      { label: "Java", value: 95 },
-      { label: "Spring Boot", value: 90 },
-      { label: "GitLab CI/CD", value: 85 },
-      { label: "Linux", value: 85 },
-      { label: "Docker", value: 80 },
-      { label: "Ansible", value: 80 },
-      { label: "AWS", value: 80 },
-      { label: "SQL", value: 80 },
-    ],
+    // The eight skills Eridan leads with, in this order (shown as plain tags, no ratings).
+    coreSkills: ["Java", "Spring Boot", "GitLab CI/CD", "Linux", "Docker", "Ansible", "AWS", "SQL"],
     skillGroups: [
       {
         label: "Linguagens de Programação",

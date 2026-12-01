@@ -122,6 +122,7 @@ for (const [lang, settings] of Object.entries(LANGS)) {
     ui.about.downloadResume,
     ui.experience.heading,
     ui.skills.heading,
+    ui.skills.coreHeading,
     ui.skills.groupsHeading,
     ui.education.heading,
     ui.education.education,
@@ -137,8 +138,6 @@ for (const [lang, settings] of Object.entries(LANGS)) {
     check(html.includes(` id="${id}"`), `${where}: section #${id} missing`);
   }
 
-  // D12: skill bars start empty in HTML (the no-JS stylesheet shows them full).
-  check(html.includes('data-in-view="false"'), `${where}: skill bars should be data-in-view="false"`);
   check(!html.includes('<link rel="preload" as="image"'), `${where}: no image preload (fonts first)`);
   for (const font of ["open-sans-latin-400-normal", "open-sans-latin-700-normal", "libre-baskerville-latin-400-normal"]) {
     check(new RegExp(`<link rel="preload" as="font" type="font/woff2" href="/assets/${font}-`).test(html), `${where}: ${font} preload`);

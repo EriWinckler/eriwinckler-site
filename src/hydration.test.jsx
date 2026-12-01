@@ -15,16 +15,14 @@ const app = (lang) => (
   </StrictMode>
 );
 
-/** Renders the HTML as the build does: no IntersectionObserver, no matchMedia, no query string. */
+/** Renders the HTML as the build does: no matchMedia, no query string. */
 function serverHtml(lang) {
-  const { IntersectionObserver, matchMedia } = window;
-  window.IntersectionObserver = undefined;
+  const { matchMedia } = window;
   window.matchMedia = undefined;
   window.history.replaceState({}, "", "/");
   try {
     return renderToString(app(lang));
   } finally {
-    window.IntersectionObserver = IntersectionObserver;
     window.matchMedia = matchMedia;
   }
 }
@@ -76,12 +74,10 @@ describe.each(["en", "pt"])("%s page hydrates the prerendered HTML", (lang) => {
       const languageLink = container.querySelector("nav a[hreflang]");
       expect(languageLink.getAttribute("href")).toMatch(/\?cv=backend$/);
     }
-    expect(container.querySelector("#skills ul").dataset.inView).toBe("true");
   });
 
-  test("the static HTML holds the default variant and empty skill bars", () => {
+  test("the static HTML holds the default variant", () => {
     const html = serverHtml(lang);
-    expect(html).toContain('data-in-view="false"');
     expect(html).not.toContain("data-testid=\"particles\"");
     expect(html).not.toContain("?cv=");
   });
