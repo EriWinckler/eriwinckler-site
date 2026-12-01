@@ -42,3 +42,10 @@
   line-height: 1.9;
   color: var(--muted);
 }
+
+@media print {
+  .photo {
+    inline-size: 2.5cm;
+    block-size: 2.5cm;
+  }
+}

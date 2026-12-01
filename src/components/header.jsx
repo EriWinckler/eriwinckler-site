@@ -1,5 +1,5 @@
 import { NebulaParticles } from "nebula-particles/react";
-import { Component, use } from "react";
+import { Component, use, useState } from "react";
 import { LINKS } from "../content/index";
 import { ContentContext } from "../content/context";
 import { setAnimationPaused, useAnimationPaused } from "../hooks/useAnimationPaused";
@@ -17,6 +17,10 @@ class AnimationBoundary extends Component {
     return { failed: true };
   }
 
+  componentDidCatch() {
+    this.props.onError();
+  }
+
   render() {
     return this.state.failed ? null : this.props.children;
   }
@@ -26,6 +30,7 @@ const Header = ({ variant }) => {
   const { content, ui } = use(ContentContext);
   const reducedMotion = usePrefersReducedMotion();
   const paused = useAnimationPaused();
+  const [animationFailed, setAnimationFailed] = useState(false);
   // The label says what the button does next (no aria-pressed, so the name never contradicts it).
   const motionLabel = paused ? ui.header.playAnimation : ui.header.pauseAnimation;
 
@@ -56,14 +61,14 @@ const Header = ({ variant }) => {
       </a>
       {/* The package scales the particle count to the canvas area (150 at 1280x900 and above,
           never below 30), so phones are not buried. */}
-      {!reducedMotion && !paused && (
-        <AnimationBoundary>
+      {!reducedMotion && !paused && !animationFailed && (
+        <AnimationBoundary onError={() => setAnimationFailed(true)}>
           <NebulaParticles />
         </AnimationBoundary>
       )}
       {/* WCAG 2.2.2: moving content needs a way to stop it. Pausing removes the canvas (the navy
           hero stays) and is remembered. Not shown when the system already asks for reduced motion. */}
-      {!reducedMotion && (
+      {!reducedMotion && !animationFailed && (
         <button
           type="button"
           className={styles.motion}

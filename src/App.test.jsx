@@ -239,6 +239,8 @@ describe.each(["en", "pt"])("%s page", (lang) => {
       expect(page.querySelector("[data-testid=particles]")).toBeNull();
       expect(page.querySelector("h1").textContent).toBe(CONTENT.name);
       expect(page.querySelector("#about").textContent).toContain(VARIANTS.default.intro);
+      // Nothing is moving any more, so there is nothing to pause.
+      expect(page.querySelector(`button[aria-label="${ui.header.pauseAnimation}"]`)).toBeNull();
     } finally {
       globalThis.__particlesFail = false;
       consoleError.mockRestore();
@@ -262,6 +264,23 @@ describe.each(["en", "pt"])("%s page", (lang) => {
     act(() => button().click());
     expect(page.querySelector("[data-testid=particles]")).not.toBeNull();
     expect(localStorage.getItem("hero-animation")).toBeNull();
+  });
+
+  test("pausing still works when the browser refuses to save the choice", () => {
+    localStorage.clear();
+    const setItem = vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+      throw new DOMException("full", "QuotaExceededError");
+    });
+    try {
+      const page = show();
+      act(() => page.querySelector(`button[aria-label="${ui.header.pauseAnimation}"]`).click());
+      expect(page.querySelector("[data-testid=particles]")).toBeNull();
+      expect(page.querySelector(`button[aria-label="${ui.header.playAnimation}"]`)).not.toBeNull();
+      act(() => page.querySelector(`button[aria-label="${ui.header.playAnimation}"]`).click());
+      expect(page.querySelector("[data-testid=particles]")).not.toBeNull();
+    } finally {
+      setItem.mockRestore();
+    }
   });
 
   test("reduced motion removes the particles", () => {

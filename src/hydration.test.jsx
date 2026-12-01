@@ -76,6 +76,27 @@ describe.each(["en", "pt"])("%s page hydrates the prerendered HTML", (lang) => {
     }
   });
 
+  test("a stored pause hydrates cleanly and never mounts the animation", () => {
+    localStorage.setItem("hero-animation", "paused");
+    try {
+      const html = serverHtml(lang);
+      container = document.createElement("div");
+      container.innerHTML = html;
+      document.body.appendChild(container);
+      const onRecoverableError = vi.fn();
+      const consoleError = vi.spyOn(console, "error");
+      act(() => {
+        root = hydrateRoot(container, app(lang), { onRecoverableError });
+      });
+      expect(onRecoverableError).not.toHaveBeenCalled();
+      expect(consoleError).not.toHaveBeenCalled();
+      expect(container.querySelector("[data-testid=particles]")).toBeNull();
+      expect(container.querySelector("header button").getAttribute("aria-label")).toMatch(/Play|Reproduzir/);
+    } finally {
+      localStorage.removeItem("hero-animation");
+    }
+  });
+
   test("the static HTML holds the default variant", () => {
     const html = serverHtml(lang);
     expect(html).not.toContain("data-testid=\"particles\"");

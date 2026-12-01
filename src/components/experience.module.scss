@@ -45,3 +45,11 @@
     color: var(--gold);
   }
 }
+
+@media print {
+  // A job title and its dates never end a page without the bullets that follow.
+  .title,
+  .dates {
+    break-after: avoid;
+  }
+}
