@@ -1,10 +1,25 @@
 import { NebulaParticles } from "nebula-particles/react";
-import { use } from "react";
+import { Component, use } from "react";
 import { LINKS } from "../content/index";
 import { ContentContext } from "../content/context";
 import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion";
 import { ChevronDownIcon, DownloadIcon, GitHubIcon, LinkedInIcon } from "./icons";
 import styles from "./header.module.scss";
+
+// The page is prerendered, so an error thrown while the animation mounts would make React remove
+// the whole visible CV. This boundary limits the damage to the decorative canvas (React still logs
+// the error to the console).
+class AnimationBoundary extends Component {
+  state = { failed: false };
+
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+
+  render() {
+    return this.state.failed ? null : this.props.children;
+  }
+}
 
 const Header = ({ variant }) => {
   const { content, ui } = use(ContentContext);
@@ -37,7 +52,11 @@ const Header = ({ variant }) => {
       </a>
       {/* The package scales the particle count to the canvas area (150 at 1280x900 and above,
           never below 30), so phones are not buried. */}
-      {!reducedMotion && <NebulaParticles />}
+      {!reducedMotion && (
+        <AnimationBoundary>
+          <NebulaParticles />
+        </AnimationBoundary>
+      )}
     </header>
   );
 };

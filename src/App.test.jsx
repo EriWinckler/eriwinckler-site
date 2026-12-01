@@ -5,7 +5,18 @@ import App from "./App";
 import { LINKS, getContent } from "./content/index";
 
 // jsdom has no canvas, which the particles need.
-vi.mock("nebula-particles/react", () => ({ NebulaParticles: () => <div data-testid="particles" /> }));
+// The mock can be told to fail while mounting, like a browser that refuses a canvas context.
+vi.mock("nebula-particles/react", async () => {
+  const { useEffect } = await import("react");
+  return {
+    NebulaParticles: () => {
+      useEffect(() => {
+        if (globalThis.__particlesFail) throw new Error("canvas blocked");
+      }, []);
+      return <div data-testid="particles" />;
+    },
+  };
+});
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -218,6 +229,20 @@ describe.each(["en", "pt"])("%s page", (lang) => {
 
   test("?cv=backend page text matches the reviewed copy", () => {
     expect(show("/?cv=backend").textContent).toMatchSnapshot();
+  });
+
+  test("a failing animation costs only the animation, never the page", () => {
+    const consoleError = vi.spyOn(console, "error").mockImplementation(() => {});
+    globalThis.__particlesFail = true;
+    try {
+      const page = show();
+      expect(page.querySelector("[data-testid=particles]")).toBeNull();
+      expect(page.querySelector("h1").textContent).toBe(CONTENT.name);
+      expect(page.querySelector("#about").textContent).toContain(VARIANTS.default.intro);
+    } finally {
+      globalThis.__particlesFail = false;
+      consoleError.mockRestore();
+    }
   });
 
   test("reduced motion removes the particles", () => {
