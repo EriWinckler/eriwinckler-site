@@ -186,6 +186,105 @@ A melhor forma de falar comigo é por e-mail ou pelo LinkedIn.
 "
 `;
 
+exports[`en RSS feed 1`] = `
+"<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Eridan Winckler&apos;s blog</title>
+    <link>https://eriwinckler.netlify.app/blog/</link>
+    <description>Posts by Eridan Winckler on software engineering and the tools he works with.</description>
+    <language>en</language>
+    <atom:link href="https://eriwinckler.netlify.app/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Fixture Post English Only</title>
+      <link>https://eriwinckler.netlify.app/blog/fixture-english-only/</link>
+      <guid isPermaLink="true">https://eriwinckler.netlify.app/blog/fixture-english-only/</guid>
+      <pubDate>Sun, 10 May 2026 00:00:00 GMT</pubDate>
+      <description>The summary of fixture post english only.</description>
+      <content:encoded><![CDATA[<p>A first paragraph for fixture post english only, with <strong>bold</strong> text and <code>inline code</code>.</p>
+<h2>A section heading</h2>
+<ul>
+<li>a list item</li>
+<li>another item with a <a href="https://eriwinckler.netlify.app/blog/">link to the site</a> and an <a rel="noopener noreferrer" href="https://example.com/page">external link</a></li>
+</ul>
+<pre><code>/plugin install example --marketplace someone/somewhere
+</code></pre>
+<p>The last paragraph of fixture post english only.</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Fixture Post Four</title>
+      <link>https://eriwinckler.netlify.app/blog/fixture-four/</link>
+      <guid isPermaLink="true">https://eriwinckler.netlify.app/blog/fixture-four/</guid>
+      <pubDate>Fri, 10 Apr 2026 00:00:00 GMT</pubDate>
+      <description>The summary of fixture post four.</description>
+      <content:encoded><![CDATA[<p>A first paragraph for fixture post four, with <strong>bold</strong> text and <code>inline code</code>.</p>
+<h2>A section heading</h2>
+<ul>
+<li>a list item</li>
+<li>another item with a <a href="https://eriwinckler.netlify.app/blog/">link to the site</a> and an <a rel="noopener noreferrer" href="https://example.com/page">external link</a></li>
+</ul>
+<pre><code>/plugin install example --marketplace someone/somewhere
+</code></pre>
+<p>The last paragraph of fixture post four.</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Fixture Post Three</title>
+      <link>https://eriwinckler.netlify.app/blog/fixture-three/</link>
+      <guid isPermaLink="true">https://eriwinckler.netlify.app/blog/fixture-three/</guid>
+      <pubDate>Tue, 10 Mar 2026 00:00:00 GMT</pubDate>
+      <description>The summary of fixture post three.</description>
+      <content:encoded><![CDATA[<p>A first paragraph for fixture post three, with <strong>bold</strong> text and <code>inline code</code>.</p>
+<h2>A section heading</h2>
+<ul>
+<li>a list item</li>
+<li>another item with a <a href="https://eriwinckler.netlify.app/blog/">link to the site</a> and an <a rel="noopener noreferrer" href="https://example.com/page">external link</a></li>
+</ul>
+<pre><code>/plugin install example --marketplace someone/somewhere
+</code></pre>
+<p>The last paragraph of fixture post three.</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Fixture Post Two</title>
+      <link>https://eriwinckler.netlify.app/blog/fixture-two/</link>
+      <guid isPermaLink="true">https://eriwinckler.netlify.app/blog/fixture-two/</guid>
+      <pubDate>Tue, 10 Feb 2026 00:00:00 GMT</pubDate>
+      <description>The summary of fixture post two.</description>
+      <content:encoded><![CDATA[<p>A first paragraph for fixture post two, with <strong>bold</strong> text and <code>inline code</code>.</p>
+<h2>A section heading</h2>
+<ul>
+<li>a list item</li>
+<li>another item with a <a href="https://eriwinckler.netlify.app/blog/">link to the site</a> and an <a rel="noopener noreferrer" href="https://example.com/page">external link</a></li>
+</ul>
+<pre><code>/plugin install example --marketplace someone/somewhere
+</code></pre>
+<p>The last paragraph of fixture post two.</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Fixture Post One</title>
+      <link>https://eriwinckler.netlify.app/blog/fixture-one/</link>
+      <guid isPermaLink="true">https://eriwinckler.netlify.app/blog/fixture-one/</guid>
+      <pubDate>Sat, 10 Jan 2026 00:00:00 GMT</pubDate>
+      <description>The summary of fixture post one.</description>
+      <content:encoded><![CDATA[<p>A first paragraph for fixture post one, with <strong>bold</strong> text and <code>inline code</code>.</p>
+<h2>A section heading</h2>
+<ul>
+<li>a list item</li>
+<li>another item with a <a href="https://eriwinckler.netlify.app/blog/">link to the site</a> and an <a rel="noopener noreferrer" href="https://example.com/page">external link</a></li>
+</ul>
+<pre><code>/plugin install example --marketplace someone/somewhere
+</code></pre>
+<p>The last paragraph of fixture post one.</p>
+]]></content:encoded>
+    </item>
+  </channel>
+</rss>
+"
+`;
+
 exports[`llms.txt 1`] = `
 "# Eridan Winckler
 
@@ -206,22 +305,235 @@ Backend & Platform Engineer: Java/Spring Boot, ERP integrations, Ansible, Docker
 "
 `;
 
+exports[`llms.txt with posts 1`] = `
+"# Eridan Winckler
+
+> Eridan Winckler is a backend and platform engineer in Brazil, working remotely (UTC-3) with Java and Spring Boot, ERP integrations, Ansible, Docker, GitLab CI/CD and AWS.
+
+Backend & Platform Engineer: Java/Spring Boot, ERP integrations, Ansible, Docker, GitLab CI/CD, AWS. Brazil-based backend and platform engineer with four-plus years of professional Java and Spring Boot development (Jun 2022 to present) on a fully remote US team.
+
+## CV page
+
+- [English](https://eriwinckler.netlify.app/index.html.md): Markdown version of https://eriwinckler.netlify.app/
+- [Português (Brasil)](https://eriwinckler.netlify.app/pt/index.html.md): versão Markdown de https://eriwinckler.netlify.app/pt/
+
+## Blog
+
+- [Fixture Post English Only](https://eriwinckler.netlify.app/blog/fixture-english-only/): The summary of fixture post english only.
+- [Fixture Post Four](https://eriwinckler.netlify.app/blog/fixture-four/): The summary of fixture post four.
+- [Fixture Post Three](https://eriwinckler.netlify.app/blog/fixture-three/): The summary of fixture post three.
+- [Fixture Post Two](https://eriwinckler.netlify.app/blog/fixture-two/): The summary of fixture post two.
+- [Fixture Post One](https://eriwinckler.netlify.app/blog/fixture-one/): The summary of fixture post one.
+
+## Profiles and resume
+
+- [LinkedIn](https://www.linkedin.com/in/eridan-winckler)
+- [GitHub](https://github.com/EriWinckler)
+- [Resume PDF](https://drive.google.com/file/d/1j88L68SdmxFCfw7gL0LCt7gj7YNQPZqP/view?usp=sharing)
+"
+`;
+
+exports[`pt RSS feed 1`] = `
+"<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Blog de Eridan Winckler</title>
+    <link>https://eriwinckler.netlify.app/pt/blog/</link>
+    <description>Posts de Eridan Winckler sobre engenharia de software e as ferramentas com que ele trabalha.</description>
+    <language>pt-BR</language>
+    <atom:link href="https://eriwinckler.netlify.app/pt/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Post de teste quatro</title>
+      <link>https://eriwinckler.netlify.app/pt/blog/fixture-four/</link>
+      <guid isPermaLink="true">https://eriwinckler.netlify.app/pt/blog/fixture-four/</guid>
+      <pubDate>Fri, 10 Apr 2026 00:00:00 GMT</pubDate>
+      <description>O resumo do post de teste quatro.</description>
+      <content:encoded><![CDATA[<p>Um primeiro parágrafo do post de teste quatro, com texto em <strong>negrito</strong> e <code>código</code>.</p>
+<h2>Uma seção</h2>
+<ul>
+<li>um item</li>
+<li>outro item com um <a rel="noopener noreferrer" href="https://example.com/pagina">link externo</a></li>
+</ul>
+<p>O último parágrafo do post de teste quatro.</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Post de teste três</title>
+      <link>https://eriwinckler.netlify.app/pt/blog/fixture-three/</link>
+      <guid isPermaLink="true">https://eriwinckler.netlify.app/pt/blog/fixture-three/</guid>
+      <pubDate>Tue, 10 Mar 2026 00:00:00 GMT</pubDate>
+      <description>O resumo do post de teste três.</description>
+      <content:encoded><![CDATA[<p>Um primeiro parágrafo do post de teste três, com texto em <strong>negrito</strong> e <code>código</code>.</p>
+<h2>Uma seção</h2>
+<ul>
+<li>um item</li>
+<li>outro item com um <a rel="noopener noreferrer" href="https://example.com/pagina">link externo</a></li>
+</ul>
+<p>O último parágrafo do post de teste três.</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Post de teste dois</title>
+      <link>https://eriwinckler.netlify.app/pt/blog/fixture-two/</link>
+      <guid isPermaLink="true">https://eriwinckler.netlify.app/pt/blog/fixture-two/</guid>
+      <pubDate>Tue, 10 Feb 2026 00:00:00 GMT</pubDate>
+      <description>O resumo do post de teste dois.</description>
+      <content:encoded><![CDATA[<p>Um primeiro parágrafo do post de teste dois, com texto em <strong>negrito</strong> e <code>código</code>.</p>
+<h2>Uma seção</h2>
+<ul>
+<li>um item</li>
+<li>outro item com um <a rel="noopener noreferrer" href="https://example.com/pagina">link externo</a></li>
+</ul>
+<p>O último parágrafo do post de teste dois.</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Post de teste um</title>
+      <link>https://eriwinckler.netlify.app/pt/blog/fixture-one/</link>
+      <guid isPermaLink="true">https://eriwinckler.netlify.app/pt/blog/fixture-one/</guid>
+      <pubDate>Sat, 10 Jan 2026 00:00:00 GMT</pubDate>
+      <description>O resumo do post de teste um.</description>
+      <content:encoded><![CDATA[<p>Um primeiro parágrafo do post de teste um, com texto em <strong>negrito</strong> e <code>código</code>.</p>
+<h2>Uma seção</h2>
+<ul>
+<li>um item</li>
+<li>outro item com um <a rel="noopener noreferrer" href="https://example.com/pagina">link externo</a></li>
+</ul>
+<p>O último parágrafo do post de teste um.</p>
+]]></content:encoded>
+    </item>
+  </channel>
+</rss>
+"
+`;
+
 exports[`sitemap.xml 1`] = `
 "<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://eriwinckler.netlify.app/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://eriwinckler.netlify.app/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://eriwinckler.netlify.app/pt/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eriwinckler.netlify.app/"/>
   </url>
   <url>
     <loc>https://eriwinckler.netlify.app/pt/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://eriwinckler.netlify.app/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://eriwinckler.netlify.app/pt/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eriwinckler.netlify.app/"/>
+  </url>
+  <url>
+    <loc>https://eriwinckler.netlify.app/blog/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eriwinckler.netlify.app/blog/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://eriwinckler.netlify.app/pt/blog/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eriwinckler.netlify.app/blog/"/>
+  </url>
+  <url>
+    <loc>https://eriwinckler.netlify.app/pt/blog/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eriwinckler.netlify.app/blog/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://eriwinckler.netlify.app/pt/blog/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eriwinckler.netlify.app/blog/"/>
+  </url>
+</urlset>
+"
+`;
+
+exports[`sitemap.xml with posts 1`] = `
+"<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://eriwinckler.netlify.app/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eriwinckler.netlify.app/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://eriwinckler.netlify.app/pt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eriwinckler.netlify.app/"/>
+  </url>
+  <url>
+    <loc>https://eriwinckler.netlify.app/pt/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eriwinckler.netlify.app/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://eriwinckler.netlify.app/pt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eriwinckler.netlify.app/"/>
+  </url>
+  <url>
+    <loc>https://eriwinckler.netlify.app/blog/</loc>
+    <lastmod>2026-05-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eriwinckler.netlify.app/blog/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://eriwinckler.netlify.app/pt/blog/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eriwinckler.netlify.app/blog/"/>
+  </url>
+  <url>
+    <loc>https://eriwinckler.netlify.app/pt/blog/</loc>
+    <lastmod>2026-05-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eriwinckler.netlify.app/blog/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://eriwinckler.netlify.app/pt/blog/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eriwinckler.netlify.app/blog/"/>
+  </url>
+  <url>
+    <loc>https://eriwinckler.netlify.app/blog/fixture-english-only/</loc>
+    <lastmod>2026-05-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eriwinckler.netlify.app/blog/fixture-english-only/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eriwinckler.netlify.app/blog/fixture-english-only/"/>
+  </url>
+  <url>
+    <loc>https://eriwinckler.netlify.app/blog/fixture-four/</loc>
+    <lastmod>2026-04-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eriwinckler.netlify.app/blog/fixture-four/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://eriwinckler.netlify.app/pt/blog/fixture-four/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eriwinckler.netlify.app/blog/fixture-four/"/>
+  </url>
+  <url>
+    <loc>https://eriwinckler.netlify.app/pt/blog/fixture-four/</loc>
+    <lastmod>2026-04-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eriwinckler.netlify.app/blog/fixture-four/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://eriwinckler.netlify.app/pt/blog/fixture-four/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eriwinckler.netlify.app/blog/fixture-four/"/>
+  </url>
+  <url>
+    <loc>https://eriwinckler.netlify.app/blog/fixture-three/</loc>
+    <lastmod>2026-03-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eriwinckler.netlify.app/blog/fixture-three/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://eriwinckler.netlify.app/pt/blog/fixture-three/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eriwinckler.netlify.app/blog/fixture-three/"/>
+  </url>
+  <url>
+    <loc>https://eriwinckler.netlify.app/pt/blog/fixture-three/</loc>
+    <lastmod>2026-03-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eriwinckler.netlify.app/blog/fixture-three/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://eriwinckler.netlify.app/pt/blog/fixture-three/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eriwinckler.netlify.app/blog/fixture-three/"/>
+  </url>
+  <url>
+    <loc>https://eriwinckler.netlify.app/blog/fixture-two/</loc>
+    <lastmod>2026-02-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eriwinckler.netlify.app/blog/fixture-two/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://eriwinckler.netlify.app/pt/blog/fixture-two/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eriwinckler.netlify.app/blog/fixture-two/"/>
+  </url>
+  <url>
+    <loc>https://eriwinckler.netlify.app/pt/blog/fixture-two/</loc>
+    <lastmod>2026-02-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eriwinckler.netlify.app/blog/fixture-two/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://eriwinckler.netlify.app/pt/blog/fixture-two/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eriwinckler.netlify.app/blog/fixture-two/"/>
+  </url>
+  <url>
+    <loc>https://eriwinckler.netlify.app/blog/fixture-one/</loc>
+    <lastmod>2026-01-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eriwinckler.netlify.app/blog/fixture-one/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://eriwinckler.netlify.app/pt/blog/fixture-one/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eriwinckler.netlify.app/blog/fixture-one/"/>
+  </url>
+  <url>
+    <loc>https://eriwinckler.netlify.app/pt/blog/fixture-one/</loc>
+    <lastmod>2026-01-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eriwinckler.netlify.app/blog/fixture-one/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://eriwinckler.netlify.app/pt/blog/fixture-one/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eriwinckler.netlify.app/blog/fixture-one/"/>
   </url>
 </urlset>
 "

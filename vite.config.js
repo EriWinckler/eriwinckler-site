@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { relative } from "node:path";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
+import posts from "./scripts/vite-posts.js";
 import { renderHead } from "./src/head.js";
 
 // The built pages get their <head> tags from scripts/prerender.js; in dev, fill the same
@@ -24,7 +25,7 @@ const opaqueClassName = (name, filename) =>
 
 // https://vite.dev/config/
 export default defineConfig(({ command, mode, isSsrBuild }) => ({
-  plugins: [react(), devHead()],
+  plugins: [react(), devHead(), posts()],
   css: command === "build" ? { modules: { generateScopedName: opaqueClassName } } : {},
   define: {
     // One footer year for the server and client bundles (no hydration mismatch). Fixed in tests so

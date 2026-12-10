@@ -10,6 +10,8 @@ const en = {
       "Eridan Winckler is a backend and platform engineer in Brazil, working remotely (UTC-3) with Java and Spring Boot, ERP integrations, Ansible, Docker, GitLab CI/CD and AWS.",
     ogImageAlt: "Eridan Winckler, Backend & Platform Engineer",
     jobTitle: "Software Engineer",
+    blogTitle: "Blog - Eridan Winckler",
+    blogDescription: "Posts by Eridan Winckler on software engineering and the tools he works with.",
   },
 
   // Labels, headings and accessible names.
@@ -24,6 +26,7 @@ const en = {
         experience: "Experience",
         skills: "Skills",
         education: "Education",
+        blog: "Blog",
         contact: "Contact",
       },
       // The link to the other language: a flag and a short code, plus the language's name (in that
@@ -52,6 +55,20 @@ const en = {
     },
     contact: { heading: "Contact", email: "Email me" },
     footer: { backToTop: "Back to top" },
+    // The blog pages and the home page's latest-posts section. {minutes} is replaced by a number.
+    blog: {
+      heading: "Blog",
+      latestHeading: "Latest posts",
+      seeAll: "See all posts",
+      allPosts: "All posts",
+      readingTime: "{minutes} min read",
+      draft: "Draft",
+      inEnglish: "in English",
+      discuss: "Discuss on LinkedIn",
+      readInOther: "Read in Portuguese",
+      empty: "No posts yet.",
+      feedTitle: "Eridan Winckler's blog",
+    },
   },
 
   // Copy that changes with the ?cv= link parameter.

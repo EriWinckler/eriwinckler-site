@@ -31,3 +31,14 @@
   for = "/pt/index.html.md"
   [headers.values]
     Content-Type = "text/markdown; charset=utf-8"
+
+# RSS feeds (scripts/prerender.js), one per language.
+[[headers]]
+  for = "/feed.xml"
+  [headers.values]
+    Content-Type = "application/rss+xml; charset=utf-8"
+
+[[headers]]
+  for = "/pt/feed.xml"
+  [headers.values]
+    Content-Type = "application/rss+xml; charset=utf-8"

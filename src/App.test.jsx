@@ -73,9 +73,12 @@ describe.each(["en", "pt"])("%s page", (lang) => {
       "experience",
       "skills",
       "education",
+      "blog",
       "get-in-touch",
     ]);
+    // Blog is listed because the fixtures (src/__fixtures__/posts/) have published posts.
     expect(texts(page, "nav li a")).toEqual(Object.values(ui.nav.links));
+    expect(texts(page, "nav li a")).toContain("Blog");
     expect(page.querySelectorAll("h1")).toHaveLength(1);
   });
 

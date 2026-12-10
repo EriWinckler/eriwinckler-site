@@ -4,11 +4,12 @@ import { ContentContext } from "../content/context";
 import { ChevronUpIcon, GitHubIcon, LinkedInIcon } from "./icons";
 import styles from "./footer.module.scss";
 
-const Footer = () => {
+/** `top` is the back-to-top target: the hero on the home page, the main content elsewhere. */
+const Footer = ({ top = "#home" }) => {
   const { content, ui } = use(ContentContext);
   return (
     <footer className={styles.footer}>
-      <a className={styles.top} href="#home" aria-label={ui.footer.backToTop}>
+      <a className={styles.top} href={top} aria-label={ui.footer.backToTop}>
         <ChevronUpIcon size={26} />
       </a>
       <ul className={styles.social}>

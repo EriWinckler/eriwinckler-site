@@ -18,6 +18,8 @@ const pt = {
       "Eridan Winckler é engenheiro de backend e plataforma no Brasil e trabalha remotamente (UTC-3) com Java e Spring Boot, integrações ERP, Ansible, Docker, GitLab CI/CD e AWS.",
     ogImageAlt: "Eridan Winckler, Engenheiro de Backend e Plataforma",
     jobTitle: "Engenheiro de Software",
+    blogTitle: "Blog - Eridan Winckler",
+    blogDescription: "Posts de Eridan Winckler sobre engenharia de software e as ferramentas com que ele trabalha.",
   },
 
   ui: {
@@ -31,6 +33,7 @@ const pt = {
         experience: "Experiência",
         skills: "Habilidades",
         education: "Formação",
+        blog: "Blog",
         contact: "Contato",
       },
       switchLanguage: "English",
@@ -57,6 +60,19 @@ const pt = {
     },
     contact: { heading: "Contato", email: "Envie um e-mail" },
     footer: { backToTop: "Voltar ao topo" },
+    blog: {
+      heading: "Blog",
+      latestHeading: "Últimos posts",
+      seeAll: "Ver todos os posts",
+      allPosts: "Todos os posts",
+      readingTime: "{minutes} min de leitura",
+      draft: "Rascunho",
+      inEnglish: "em inglês",
+      discuss: "Comentar no LinkedIn",
+      readInOther: "Ler em inglês",
+      empty: "Nenhum post ainda.",
+      feedTitle: "Blog de Eridan Winckler",
+    },
   },
 
   variants: {

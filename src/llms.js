@@ -1,35 +1,91 @@
-// Generated text files for crawlers and AI assistants, built from the same copy as the page:
-// /sitemap.xml, /llms.txt (https://llmstxt.org) and a Markdown copy of each language's page
-// (/index.html.md, /pt/index.html.md). Only text that is on the visible page goes in them.
-// Plain JS: imported by scripts/prerender.js and scripts/check-dist.js.
+// Generated text files for crawlers, feed readers and AI assistants, built from the same copy as
+// the page: /sitemap.xml, /llms.txt (https://llmstxt.org), a Markdown copy of each language's home
+// page (/index.html.md, /pt/index.html.md) and an RSS feed per language (/feed.xml, /pt/feed.xml).
+// Only text that is on the visible pages goes in them.
+// Plain JS: imported by scripts/prerender.js and scripts/check-dist.js, which pass the posts
+// (src/posts/load.js); with no posts they describe the home pages and the empty blog lists.
 
 import { CONTENT_UPDATED, LANGS, LINKS, SITE_URL, getContent } from "./content/index.js";
-import { pageUrl } from "./head.js";
+import { feedUrl, pageUrl } from "./head.js";
+import { BLOG, HOME, pathOf } from "./posts/pages.js";
 
 const LANG_KEYS = Object.keys(LANGS);
 
-/** sitemap.xml: one <url> per language, each listing every alternate (itself included). */
-export function renderSitemap() {
-  const alternates = [
-    ...LANG_KEYS.map((lang) => [LANGS[lang].htmlLang, pageUrl(lang)]),
-    ["x-default", pageUrl("en")],
-  ]
-    .map(
-      ([hreflang, href]) =>
-        `    <xhtml:link rel="alternate" hreflang="${hreflang}" href="${href}"/>`
-    )
-    .join("\n");
-  const urls = LANG_KEYS.map(
-    (lang) => `  <url>
-    <loc>${pageUrl(lang)}</loc>
-    <lastmod>${CONTENT_UPDATED}</lastmod>
+const XML_ESCAPES = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" };
+const escapeXml = (value) => String(value).replace(/[&<>"']/g, (c) => XML_ESCAPES[c]);
+
+/** The day a post last changed. */
+const lastChanged = (post) => post.updated ?? post.date;
+
+/**
+ * sitemap.xml: the home pages, the blog lists and every post page, each listing the alternates
+ * that exist (itself included) plus x-default (English).
+ */
+export function renderSitemap(posts = []) {
+  const newest = posts.map(lastChanged).sort().at(-1) ?? CONTENT_UPDATED;
+  const pages = [
+    [HOME, LANG_KEYS, CONTENT_UPDATED],
+    [BLOG, LANG_KEYS, newest],
+    ...posts.map((post) => [
+      { type: "post", slug: post.slug },
+      LANG_KEYS.filter((lang) => post.langs[lang]),
+      lastChanged(post),
+    ]),
+  ];
+  const urls = pages.flatMap(([page, langs, lastmod]) => {
+    const alternates = [...langs.map((lang) => [LANGS[lang].htmlLang, lang]), ["x-default", "en"]]
+      .map(
+        ([hreflang, lang]) =>
+          `    <xhtml:link rel="alternate" hreflang="${hreflang}" href="${SITE_URL}${pathOf(lang, page)}"/>`
+      )
+      .join("\n");
+    return langs.map(
+      (lang) => `  <url>
+    <loc>${SITE_URL}${pathOf(lang, page)}</loc>
+    <lastmod>${lastmod}</lastmod>
 ${alternates}
   </url>`
-  ).join("\n");
+    );
+  });
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${urls}
+${urls.join("\n")}
 </urlset>
+`;
+}
+
+/**
+ * The RSS 2.0 feed of a language: its posts (those with a version in that language), newest
+ * first, each with the full body in content:encoded and every link absolute.
+ */
+export function renderFeed(lang, posts) {
+  const { meta, ui } = getContent(lang);
+  const items = posts
+    .filter((post) => post.langs[lang])
+    .map((post) => {
+      const { title, summary, html } = post.langs[lang];
+      const url = SITE_URL + pathOf(lang, { type: "post", slug: post.slug });
+      // Links to this site become absolute; "]]>" cannot appear inside CDATA, so it is split.
+      const body = html.replace(/(href|src)="\//g, `$1="${SITE_URL}/`).replaceAll("]]>", "]]]]><![CDATA[>");
+      return `    <item>
+      <title>${escapeXml(title)}</title>
+      <link>${url}</link>
+      <guid isPermaLink="true">${url}</guid>
+      <pubDate>${new Date(`${post.date}T00:00:00Z`).toUTCString()}</pubDate>
+      <description>${escapeXml(summary)}</description>
+      <content:encoded><![CDATA[${body}]]></content:encoded>
+    </item>`;
+    });
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>${escapeXml(ui.blog.feedTitle)}</title>
+    <link>${SITE_URL}${pathOf(lang, BLOG)}</link>
+    <description>${escapeXml(meta.blogDescription)}</description>
+    <language>${LANGS[lang].htmlLang}</language>
+    <atom:link href="${feedUrl(lang)}" rel="self" type="application/rss+xml"/>
+${items.map((item) => `${item}\n`).join("")}  </channel>
+</rss>
 `;
 }
 
@@ -113,8 +169,8 @@ ${content.contactText}
 `;
 }
 
-/** /llms.txt, in English, pointing at both Markdown copies. */
-export function renderLlmsTxt() {
+/** /llms.txt, in English, pointing at both Markdown copies and listing the English posts. */
+export function renderLlmsTxt(posts = []) {
   const { meta, variants } = getContent("en");
   return `# ${getContent("en").content.name}
 
@@ -126,7 +182,17 @@ ${variants.default.headline}. ${variants.default.intro}
 
 - [English](${SITE_URL}/index.html.md): Markdown version of ${pageUrl("en")}
 - [Português (Brasil)](${SITE_URL}/pt/index.html.md): versão Markdown de ${pageUrl("pt")}
+${
+  posts.length
+    ? `
+## Blog
 
+${posts
+  .map((post) => `- [${post.langs.en.title}](${SITE_URL}${pathOf("en", { type: "post", slug: post.slug })}): ${post.langs.en.summary}`)
+  .join("\n")}
+`
+    : ""
+}
 ## Profiles and resume
 
 - [LinkedIn](${LINKS.linkedin})

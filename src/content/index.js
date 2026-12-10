@@ -6,7 +6,7 @@ export const SITE_URL = "https://eriwinckler.netlify.app";
 // Day of the last change to the copy in src/content/*.js. Feeds the sitemap <lastmod> and the
 // JSON-LD dateModified; bump it whenever the copy changes (npm run check:dist fails if it is older
 // than the last commit touching src/content).
-export const CONTENT_UPDATED = "2026-12-01";
+export const CONTENT_UPDATED = "2026-12-08";
 
 export const LINKS = {
   linkedin: "https://www.linkedin.com/in/eridan-winckler",

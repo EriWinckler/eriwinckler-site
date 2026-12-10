@@ -2,6 +2,7 @@ import { StrictMode, act } from "react";
 import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, test, vi } from "vitest";
+import { loadPostHtml } from "virtual:posts";
 import App from "./App";
 
 // jsdom has no canvas or ResizeObserver, which the particles need.
@@ -9,19 +10,19 @@ vi.mock("nebula-particles/react", () => ({ NebulaParticles: () => <div data-test
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 
-const app = (lang) => (
+const app = (lang, page) => (
   <StrictMode>
-    <App lang={lang} />
+    <App lang={lang} page={page} />
   </StrictMode>
 );
 
 /** Renders the HTML as the build does: no matchMedia, no query string. */
-function serverHtml(lang) {
+function serverHtml(lang, page) {
   const { matchMedia } = window;
   window.matchMedia = undefined;
   window.history.replaceState({}, "", "/");
   try {
-    return renderToString(app(lang));
+    return renderToString(app(lang, page));
   } finally {
     window.matchMedia = matchMedia;
   }
@@ -101,5 +102,31 @@ describe.each(["en", "pt"])("%s page hydrates the prerendered HTML", (lang) => {
     const html = serverHtml(lang);
     expect(html).not.toContain("data-testid=\"particles\"");
     expect(html).not.toContain("?cv=");
+  });
+});
+
+// Blog pages, from the fixtures: the post body is the same string on both sides, loaded first.
+describe.each(["en", "pt"])("%s blog pages hydrate the prerendered HTML", (lang) => {
+  test.each([
+    ["the list", async () => ({ type: "blog" })],
+    ["a post", async () => ({ type: "post", slug: "fixture-three", html: await loadPostHtml("fixture-three", lang) })],
+  ])("%s: no recoverable error, no console error", async (_, makePage) => {
+    const page = await makePage();
+    container = document.createElement("div");
+    container.innerHTML = serverHtml(lang, page);
+    document.body.appendChild(container);
+    window.history.replaceState({}, "", "/?cv=backend");
+    const onRecoverableError = vi.fn();
+    const consoleError = vi.spyOn(console, "error");
+
+    act(() => {
+      root = hydrateRoot(container, app(lang, page), { onRecoverableError });
+    });
+
+    expect(onRecoverableError).not.toHaveBeenCalled();
+    expect(consoleError).not.toHaveBeenCalled();
+    expect(container.querySelectorAll("h1")).toHaveLength(1);
+    // Only the home page keeps ?cv= on the language link.
+    expect(container.querySelector("nav a[hreflang]").getAttribute("href")).not.toContain("?cv=");
   });
 });
